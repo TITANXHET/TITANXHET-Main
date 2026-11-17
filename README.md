@@ -6,7 +6,7 @@ A personal portfolio with project summaries, email/GitHub contact links, and an 
 
 ## Develop
 
-Use Node 22.12+ (Vercel and CI use Node 22).
+Use Node 22 (version 22.12 or later). Vercel and CI both use Node 22.
 
 ```sh
 npm ci
