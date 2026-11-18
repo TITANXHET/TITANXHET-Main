@@ -324,14 +324,13 @@ function Projects() {
             </div>
             <h3>Yeti login interface</h3>
             <p>
-              A playful front-end study: a Yeti follows the email input, covers
-              its eyes for the password, and reacts to the show-password
-              control.
+              The Yeti follows your typing, covers its eyes when you enter a
+              password, and peeks when you choose Show.
             </p>
             <ul className="tags" aria-label="Technologies">
               <li>JavaScript</li>
               <li>SVG</li>
-              <li>GSAP</li>
+              <li>CSS animation</li>
             </ul>
             <details id="yeti-details">
               <summary>
@@ -344,22 +343,21 @@ function Projects() {
                 </p>
                 <p>
                   <strong>The interaction</strong>Input and focus events drive
-                  the character’s face and arms. A checkbox changes password
-                  visibility.
+                  the character’s face and arms. Try the sample details to see
+                  the whole interaction.
                 </p>
                 <p>
-                  <strong>The scope</strong>A visual login demonstration in my
-                  public repository. It does not include account authentication.
+                  <strong>The scope</strong>A browser-based demo using Darin
+                  Senneff’s Yeti illustration. The sample fields clear when
+                  you finish.
                 </p>
               </div>
             </details>
             <div className="project-links">
-              <ExternalLink href={`${github}/yeti-login-page-TITANXHET`}>
-                Explore the project <Arrow diagonal />
+              <ExternalLink href="https://yeti-login-page-titanxhet.vercel.app/">
+                Try the live demo <Arrow diagonal />
               </ExternalLink>
-              <ExternalLink
-                href={`${github}/yeti-login-page-TITANXHET/blob/main/dist/script.js`}
-              >
+              <ExternalLink href={`${github}/yeti-login-page-TITANXHET`}>
                 View code <GithubIcon />
               </ExternalLink>
             </div>
