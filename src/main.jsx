@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
+import { pageFromPath } from "./content.js";
 import "./index.css";
 
 class ErrorBoundary extends React.Component {
@@ -38,7 +39,7 @@ const root = document.getElementById("root");
 const app = (
   <React.StrictMode>
     <ErrorBoundary>
-      <App />
+      <App page={pageFromPath(window.location.pathname)} />
     </ErrorBoundary>
   </React.StrictMode>
 );

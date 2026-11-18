@@ -1,42 +1,76 @@
 import assert from "node:assert/strict";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
+import { pages, pageFromPath, profile } from "../src/content.js";
 
-const html = await readFile("dist/index.html", "utf8");
-assert.match(html, /id="hero-heading"/);
-for (const id of ["main", "home", "projects", "about", "contact", "playground"])
-  assert.ok(html.includes(`id="${id}"`), `Missing ${id}`);
-for (const [, id] of html.matchAll(/href="#([^"?]+)"/g))
-  assert.ok(html.includes(`id="${id}"`), `Broken anchor #${id}`);
-assert.equal(
-  (html.match(/<h1[ >]/g) || []).length,
-  1,
-  "There must be exactly one main heading.",
-);
-assert.match(html, /href="mailto:hetjpatel25@gmail.com/);
-assert.match(
-  html,
-  /https:\/\/github.com\/TITANXHET\/yeti-login-page-TITANXHET/,
-);
-assert.doesNotMatch(
-  html,
-  /Coming soon|Let’s connect soon|\/vite\.svg|<!--app-html-->/,
-);
-assert.match(html, /name="description"/);
-assert.match(html, /property="og:image"/);
-assert.match(html, /rel="canonical" href="https:\/\/titanxhet.vercel.app\/"/);
-for (const [, asset] of html.matchAll(/(?:src|href)="(\/[^"#?]+)"/g)) {
-  if (asset === "/") continue;
-  assert.ok((await stat(`dist${asset}`)).isFile(), `Missing asset ${asset}`);
+const rendered = {};
+for (const key of Object.keys(pages))
+  rendered[key] = await readFile(
+    `dist/${key === "home" ? "index" : key === "not-found" ? "404" : key}.html`,
+    "utf8",
+  );
+for (const [page, html] of Object.entries(rendered)) {
+  assert.equal(
+    (html.match(/<h1[ >]/g) || []).length,
+    1,
+    `${page}: exactly one main heading required.`,
+  );
+  assert.ok(html.includes('id="main"'), `${page}: missing main content.`);
+  for (const [, href] of html.matchAll(/href="([^"?]+)"/g)) {
+    if (href.startsWith("#"))
+      assert.ok(
+        html.includes(`id="${href.slice(1)}"`),
+        `${page}: broken anchor ${href}`,
+      );
+    if (href.startsWith("/") && !href.includes(".")) {
+      const [path, hash] = href.split("#");
+      const target = pageFromPath(path);
+      assert.notEqual(target, "not-found", `${page}: broken page link ${href}`);
+      if (hash)
+        assert.ok(
+          rendered[target].includes(`id="${hash}"`),
+          `${page}: broken cross-page anchor ${href}`,
+        );
+    }
+  }
+  assert.match(html, /href="\/about"/);
+  assert.match(html, /href="\/contact"/);
+  assert.doesNotMatch(
+    html,
+    /href="#(?:about|contact)"|Coming soon|\/vite\.svg|<!--app-html-->/,
+  );
+  assert.ok(
+    html.includes(`href="https://titanxhet.vercel.app${pages[page].path}"`),
+    `${page}: wrong canonical.`,
+  );
+  assert.match(html, /name="description"/);
+  assert.match(html, /property="og:image"/);
+  assert.match(html, /social-preview-ece\.png/);
+  for (const [, asset] of html.matchAll(
+    /(?:src|href)="(\/(?:assets\/[^"#?]+|[^"#?]+\.(?:svg|png)))"/g,
+  ))
+    assert.ok(
+      (await stat(`dist${asset}`)).isFile(),
+      `${page}: missing asset ${asset}`,
+    );
 }
-for (const asset of [
-  "favicon.svg",
-  "social-preview.png",
-  "robots.txt",
-  "sitemap.xml",
-  "yeti.svg",
-])
-  await stat(`dist/${asset}`);
+assert.match(rendered.home, /Early Childhood Education/);
+assert.match(rendered.home, /id="projects"/);
+assert.match(rendered.home, /id="playground"/);
+assert.match(rendered.home, /automation and AI/);
+assert.match(rendered.about, /Ganpat University/);
+assert.match(rendered.about, /English Teacher \(IELTS\)/);
+assert.match(rendered.about, /Pioneer Gas Station/);
+assert.ok(rendered.contact.includes(`mailto:${profile.email}`));
+assert.match(rendered.contact, /Copy email address/);
+assert.match(rendered["not-found"], /content="noindex"/);
+assert.equal(pageFromPath("/about/"), "about");
+assert.equal(pageFromPath("/contact.html"), "contact");
+const sitemap = await readFile("dist/sitemap.xml", "utf8");
+for (const page of ["home", "about", "contact"])
+  assert.ok(
+    sitemap.includes(`https://titanxhet.vercel.app${pages[page].path}</loc>`),
+  );
 const assets = await readdir("dist/assets");
 let gzipBytes = 0;
 for (const asset of assets.filter((name) => /\.(js|css)$/.test(name)))
@@ -46,5 +80,5 @@ assert.ok(
   `JS + CSS exceeds the 100 KB gzip budget: ${gzipBytes}`,
 );
 console.log(
-  `PASS: rendered content, headings, contact, anchors, metadata and assets. JS + CSS: ${(gzipBytes / 1024).toFixed(1)} KB gzip.`,
+  `PASS: all pages, route links, resume content, contact, metadata, assets, and sitemap. JS + CSS: ${(gzipBytes / 1024).toFixed(1)} KB gzip.`,
 );
