@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#121411" />
+    <!-- Opt in before the browser decides how to reveal the next document. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <title>Het Patel | ECE Student &amp; Technology Enthusiast</title>
     <meta
       name="description"

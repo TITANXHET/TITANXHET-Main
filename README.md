@@ -32,6 +32,8 @@ The build fails on a React render error. Checks validate every page's content, p
 
 `src/content.js` stores contact details, page metadata, education, experience, skills, and training. Page components live in `src/App.jsx`; styles live in `src/index.css`. The supplied résumé informs the professional content. The original PDF, residential address, personal phone number, and referee contact information are not published.
 
+The Home illustration switches between Grow, Build, and Play. `src/PaperScene.jsx` defines the paper pieces and their positions, with styles in `src/paper.css`. Each piece keeps a unique name so the browser can move it between Home, About, and Contact. `index.html` opts into same-origin view transitions and `src/motion.css` sets their timing. Regular links handle navigation and history. With reduced motion enabled, the controls switch scenes immediately and pages load without animation.
+
 `src/MagicCursor.jsx` adds a decorative glow and fading star trail only for desktop viewports with a fine pointer. It respects reduced-motion preferences, preserves the system cursor, never captures clicks, and stops drawing when idle. A footer toggle saves the visitor's preference locally. Touch/mobile layouts have no cursor effect.
 
 The Yeti illustration comes from the existing [Yeti login interface repository](https://github.com/TITANXHET/yeti-login-page-TITANXHET), presented as an animation study rather than an authentication service. The portfolio mockup and ECE artwork are illustrations. Fonts are served locally; Manrope includes its OFL license through Fontsource.

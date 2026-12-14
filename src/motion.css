@@ -1,0 +1,281 @@
+/* A page change is still a regular document navigation, even without this API. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --glide: cubic-bezier(0.54, 0, 0.12, 1);
+    --settle: cubic-bezier(0.22, 1, 0.36, 1);
+    --morph-time: 640ms;
+  }
+  .site-header {
+    view-transition-name: header;
+  }
+  .nav-marker {
+    view-transition-name: selected-page;
+  }
+  .paper-card {
+    view-transition-name: postcard;
+  }
+  .paper-piece:not(.piece-train) {
+    view-transition-name: var(--piece-name);
+  }
+  .hero-copy > .eyebrow,
+  .about-intro .eyebrow,
+  .contact-page-copy > .eyebrow {
+    view-transition-name: label;
+  }
+  main h1 {
+    view-transition-name: headline;
+  }
+  .hero-copy .hero-description,
+  .page-lead {
+    view-transition-name: introduction;
+  }
+  :is(.hero-actions, .about-intro, .contact-page-copy) .button {
+    view-transition-name: primary-action;
+  }
+  :is(.hero-actions, .about-intro, .contact-page-copy) .button > span {
+    view-transition-name: action-label;
+  }
+  :is(.hero-actions, .about-intro, .contact-page-copy) .button .arrow {
+    view-transition-name: action-arrow;
+  }
+  main > section:first-child[data-offscreen] * {
+    view-transition-name: none !important;
+  }
+  main:has(> section:first-child[data-offscreen])
+    .page-cta:not([data-offscreen]) {
+    .eyebrow {
+      view-transition-name: label;
+    }
+    h2 {
+      view-transition-name: headline;
+    }
+    .button {
+      view-transition-name: primary-action;
+    }
+    .button > span {
+      view-transition-name: action-label;
+    }
+    .button .arrow {
+      view-transition-name: action-arrow;
+    }
+  }
+  .paper-copy {
+    view-transition-name: card-copy;
+  }
+  .artwork-label,
+  .identity-monogram {
+    view-transition-name: signature;
+  }
+  .artwork-bottom {
+    view-transition-name: scene-controls;
+  }
+  ::view-transition-group(*) {
+    animation-duration: var(--morph-time);
+    animation-timing-function: var(--glide);
+  }
+  ::view-transition-group(header) {
+    z-index: 30;
+  }
+  ::view-transition-group(selected-page) {
+    z-index: 31;
+    animation-duration: 450ms;
+  }
+  ::view-transition-group(postcard) {
+    z-index: 1;
+  }
+  ::view-transition-group(card-copy),
+  ::view-transition-group(signature),
+  ::view-transition-group(scene-controls) {
+    z-index: 2;
+  }
+  ::view-transition-group(paper-sun),
+  ::view-transition-group(paper-stem),
+  ::view-transition-group(paper-brick),
+  ::view-transition-group(paper-tile),
+  ::view-transition-group(paper-roof),
+  ::view-transition-group(paper-arch),
+  ::view-transition-group(paper-glint),
+  ::view-transition-group(paper-star),
+  ::view-transition-group(paper-flower) {
+    z-index: 3;
+  }
+  ::view-transition-group(paper-flower),
+  ::view-transition-group(paper-sun) {
+    z-index: 4;
+  }
+  ::view-transition-group(action-arrow),
+  ::view-transition-group(action-label) {
+    z-index: 1;
+  }
+  ::view-transition-old(action-label),
+  ::view-transition-old(signature),
+  ::view-transition-old(card-copy),
+  ::view-transition-old(scene-controls),
+  ::view-transition-old(root),
+  ::view-transition-old(headline),
+  ::view-transition-old(label),
+  ::view-transition-old(introduction) {
+    animation: copy-out 200ms ease-in both;
+  }
+  ::view-transition-new(action-label),
+  ::view-transition-new(signature),
+  ::view-transition-new(card-copy),
+  ::view-transition-new(scene-controls),
+  ::view-transition-new(root),
+  ::view-transition-new(headline),
+  ::view-transition-new(label),
+  ::view-transition-new(introduction) {
+    animation: copy-in 395ms var(--settle) 200ms both;
+  }
+  ::view-transition-new(introduction) {
+    animation-delay: 245ms;
+  }
+  ::view-transition-new(signature),
+  ::view-transition-new(card-copy),
+  ::view-transition-new(scene-controls) {
+    animation-duration: 300ms;
+    animation-delay: 320ms;
+  }
+  ::view-transition-old(action-label),
+  ::view-transition-new(action-label) {
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation-duration: 330ms;
+    animation-delay: 300ms;
+  }
+  ::view-transition-old(primary-action),
+  ::view-transition-new(primary-action),
+  ::view-transition-old(postcard),
+  ::view-transition-new(postcard) {
+    height: 100%;
+    object-fit: fill;
+    animation-timing-function: var(--glide);
+  }
+  .curiosity-card {
+    transition:
+      transform 650ms var(--glide),
+      background-color 560ms ease;
+  }
+  .paper-piece,
+  .tile-window {
+    transition: transform 680ms var(--glide);
+  }
+  @starting-style {
+    :root:not(:active-view-transition)
+      .curiosity-card
+      .paper-piece:not(.piece-train) {
+      transform: translate(170%, 86%) rotate(-28deg) scale(0.22);
+    }
+  }
+  .piece-flower,
+  .piece-star {
+    transition-duration: 755ms;
+  }
+  .piece-train {
+    transition-duration: 520ms;
+  }
+  .scene-play .piece-train {
+    transition-delay: 160ms;
+  }
+  .flight-path {
+    transition: opacity 380ms;
+  }
+  .scene-caption {
+    animation: copy-in 440ms var(--settle) both;
+  }
+  .scene-switch::before {
+    transition: transform 420ms var(--glide);
+  }
+  .scene-switch button {
+    transition: color 250ms 80ms;
+  }
+  .scene-next svg,
+  .text-link .arrow,
+  .button .arrow {
+    transition: transform 350ms var(--settle);
+  }
+  .scene-next:hover svg,
+  .text-link:hover .arrow,
+  .button:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  .demo-card {
+    transition:
+      background-color 380ms,
+      color 380ms,
+      border-radius 520ms var(--glide);
+  }
+  .demo-card h2,
+  .demo-flower,
+  .demo-card-bottom {
+    transition:
+      font-size 520ms var(--glide),
+      transform 520ms var(--glide),
+      margin 520ms var(--glide);
+  }
+  @supports (animation-timeline: view()) {
+    .value-symbol,
+    .experiment-symbol,
+    .timeline-item::before {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    .project-visual > div,
+    .playground {
+      animation: settle-card linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+  .heart.liked svg {
+    animation: heart-beat 400ms var(--settle);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 400ms var(--glide),
+        content-visibility 400ms allow-discrete;
+    }
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+@keyframes copy-out {
+  to {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes heart-beat {
+  35% {
+    transform: scale(1.32) rotate(-7deg);
+  }
+}
+
+@keyframes unfold {
+  from {
+    scale: 0.55;
+    rotate: -38deg;
+  }
+}
+@keyframes settle-card {
+  from {
+    translate: 0 24px;
+    scale: 0.94;
+    rotate: 3deg;
+  }
+}

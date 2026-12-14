@@ -1,0 +1,192 @@
+.paper-card {
+  position: relative;
+  isolation: isolate;
+  color: #30253a;
+  border-radius: 18px;
+  box-shadow:
+    8px 10px 0 #2c3027,
+    0 25px 50px -30px #000a;
+}
+
+/* A single tiled grain ties the paper cutouts to the card. */
+.paper-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' opacity='.6' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  opacity: 0.23;
+  mix-blend-mode: multiply;
+}
+.paper-card :is(button, a):focus-visible {
+  outline-color: #30253a;
+  outline-offset: 2px;
+}
+.curiosity-card {
+  padding: clamp(18px, 2vw, 30px) clamp(18px, 2.25vw, 32px) 16px;
+  background-color: #d9c7f6;
+  transform: rotate(2deg);
+}
+.curiosity-card[data-scene="build"] {
+  background-color: #b7e2e4;
+  transform: rotate(-1.6deg);
+}
+.curiosity-card[data-scene="play"] {
+  background-color: #fac9bc;
+  transform: rotate(1deg);
+}
+.artwork-label,
+.artwork-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.artwork-label {
+  font: 600 11px var(--mono);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.artwork-label span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.artwork-label span:first-child::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.paper-scene {
+  width: 100%;
+  aspect-ratio: 440 / 272;
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+}
+.curiosity-card .paper-scene {
+  margin: 16px auto;
+}
+.scene-about {
+  aspect-ratio: 440 / 202;
+}
+.scene-contact {
+  aspect-ratio: 440 / 142;
+  margin-bottom: 24px;
+}
+.flight-path {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #30253a;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+  opacity: 0.55;
+}
+.scene-build .flight-path,
+.scene-play .flight-path {
+  opacity: 0;
+}
+.paper-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% * 100 / 440);
+  transform: var(--pose);
+  aspect-ratio: 1;
+}
+.paper-piece svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.scene-contact .piece-flower {
+  z-index: 1;
+}
+.scene-caption {
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+.scene-caption strong {
+  font-weight: 750;
+}
+.artwork-bottom {
+  padding-top: 12px;
+  margin-top: 20px;
+  border-top: 1px solid #30253a40;
+}
+.scene-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  width: min(76%, 234px);
+}
+.scene-switch::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 0;
+  width: calc(100% / 3);
+  background-color: #30253a;
+  border-radius: 24px;
+  transform: translateX(calc(var(--selected) * 100%));
+}
+.scene-switch button {
+  border-radius: 24px;
+  position: relative;
+  padding: 0 4px;
+  min-height: 44px;
+  background: transparent;
+  font-weight: 700;
+  font-size: 13px;
+}
+.scene-switch button[aria-pressed="true"] {
+  color: #fff;
+}
+.scene-switch button[aria-pressed="false"]:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.scene-next {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+}
+.scene-next svg {
+  width: 21px;
+  height: 21px;
+}
+.scene-next:hover {
+  background-color: #fff6;
+}
+@media (max-width: 420px) {
+  .artwork-label {
+    font-size: 10px;
+  }
+  .scene-switch button {
+    font-size: 12px;
+  }
+  .scene-caption {
+    font-size: clamp(18px, 5.7vw, 23px);
+  }
+}
+.scene-play .piece-sun {
+  z-index: 1;
+}
+.tile-window {
+  transform-origin: center;
+}
+.scene-build .tile-window {
+  transform: scaleY(0.7);
+}
+.scene-play .tile-window {
+  transform: scaleX(0.76);
+}

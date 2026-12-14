@@ -54,6 +54,30 @@ for (const [page, html] of Object.entries(rendered)) {
       `${page}: missing asset ${asset}`,
     );
 }
+// A repeated view-transition-name cancels the entire page transition.
+for (const page of ["home", "about", "contact"]) {
+  const html = rendered[page];
+  const names = [...html.matchAll(/--piece-name:(paper-[a-z-]+)/g)].map(
+    (match) => match[1],
+  );
+  assert.equal(
+    new Set(names).size,
+    names.length,
+    `${page}: duplicate paper piece`,
+  );
+  for (const key of ["flower", "sun", "brick"]) {
+    assert.ok(names.includes(`paper-${key}`), `${page}: missing shared ${key}`);
+  }
+  assert.equal((html.match(/class="nav-marker"/g) || []).length, 1);
+  assert.match(html, /prefers-reduced-motion:\s*no-preference/);
+  assert.match(html, /@view-transition\s*\{\s*navigation:\s*auto/);
+}
+for (const label of ["Grow", "Build", "Play"]) {
+  assert.ok(
+    rendered.home.includes(`>${label}</button>`),
+    `Missing ${label} control`,
+  );
+}
 assert.match(rendered.home, /Early Childhood Education/);
 assert.match(rendered.home, /id="projects"/);
 assert.match(rendered.home, /id="playground"/);

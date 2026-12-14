@@ -1,4 +1,6 @@
 @import "@fontsource-variable/manrope";
+@import "./paper.css";
+@import "./motion.css";
 :root {
   font-family: "Manrope Variable", sans-serif;
   color: #f4f4ee;
@@ -181,15 +183,14 @@ summary {
 .site-header nav a[aria-current] {
   color: var(--text);
 }
-.site-header nav a[aria-current]::after {
-  content: "";
-  width: 4px;
-  height: 4px;
+.nav-marker {
+  width: calc(100% - 8px);
+  height: 3px;
   background: var(--accent);
   position: absolute;
   bottom: 5px;
-  left: calc(50% - 2px);
-  border-radius: 50%;
+  left: 4px;
+  border-radius: 3px;
 }
 .header-contact {
   display: flex;
@@ -380,9 +381,6 @@ h1 > span {
   box-shadow: 7px 7px 0 #0d100d;
   border: 1px solid var(--demo-ink);
   border-radius: 4px;
-  transition:
-    background 0.25s,
-    padding 0.25s;
 }
 .demo-card-top {
   display: flex;
@@ -463,14 +461,15 @@ h1 > span {
   height: 17px;
   width: 17px;
 }
-.compact .demo-flower {
+.demo-card.compact .demo-flower {
   font-size: 56px;
   margin: 4px 0 10px;
+  transform: rotate(33deg);
 }
-.compact.demo-card {
-  min-height: 316px;
+.demo-card.compact {
+  border-radius: 26px;
 }
-.compact h2 {
+.demo-card.compact h2 {
   font-size: 26px;
 }
 .compact .demo-card-bottom {
@@ -761,7 +760,7 @@ h1 > span {
   font-size: 9px;
   padding: 8px;
   border-radius: 2px;
-  background: #4297b4;
+  background: #24708c;
   color: white;
 }
 .project-body {
@@ -1398,7 +1397,7 @@ details[open] summary > span {
     padding: 20px;
   }
   .demo-card h2 {
-    font-size: 27px;
+    font-size: clamp(22px, 6.9vw, 27px);
   }
   .playground-caption {
     font-size: 9px;
@@ -1474,47 +1473,6 @@ details[open] summary > span {
   width: 100%;
   align-self: center;
   padding: 8px 5px 0;
-}
-.curiosity-card {
-  background: #d7c5eb;
-  color: #30283b;
-  padding: 26px 30px 21px;
-  border-radius: 8px;
-  transform: rotate(2deg);
-  box-shadow: 10px 12px 0 #272c21;
-}
-.artwork-label,
-.artwork-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font: 10px var(--mono);
-  letter-spacing: 1.2px;
-}
-.artwork-label > span:last-child {
-  font-size: 22px;
-}
-.curiosity-card > svg {
-  width: 100%;
-  height: auto;
-  margin: 16px auto 12px;
-}
-.curiosity-card > p {
-  font-size: 26px;
-  line-height: 1.4;
-  letter-spacing: -1px;
-}
-.curiosity-card > p strong {
-  font-weight: 750;
-}
-.artwork-bottom {
-  border-top: 1px solid #87789666;
-  margin-top: 22px;
-  padding-top: 16px;
-  font-size: 8px;
-}
-.artwork-bottom > span:last-child {
-  font-size: 16px;
 }
 .curiosity-artwork figcaption {
   display: flex;
@@ -1643,7 +1601,7 @@ details[open] summary > span {
 }
 .about-intro {
   display: grid;
-  grid-template-columns: 1fr 230px;
+  grid-template-columns: minmax(0, 1fr) min(33%, 360px);
   align-items: center;
   gap: 70px;
 }
@@ -1661,34 +1619,33 @@ details[open] summary > span {
   margin-top: 25px;
 }
 .identity-note {
-  border: 1px solid #424d35;
-  padding: 27px 26px;
-  background: #20271a;
-  border-radius: 8px;
-  transform: rotate(3deg);
+  padding: clamp(20px, 2.2vw, 32px);
+  background: #a9dcc5;
+  transform: rotate(-3deg);
 }
 .identity-monogram {
-  font-size: 80px;
+  font-size: clamp(48px, 6.1vw, 78px);
   font-weight: 800;
-  letter-spacing: -8px;
-  line-height: 1.1;
-  display: block;
-  color: #e4e7dc;
-  margin-bottom: 27px;
+  letter-spacing: -0.1em;
+  line-height: 1;
+  position: absolute;
+  top: 11%;
+  left: 8%;
 }
 .identity-monogram > span {
-  color: var(--accent);
+  color: #7351ae;
 }
-.identity-note > p {
-  font: 11px var(--mono);
+.identity-note .paper-copy > p {
+  border-top: 1px solid #30253a44;
+  margin: 20px 0 10px;
+  padding-top: 19px;
+  font: 600 12px var(--mono);
   letter-spacing: 1px;
-  margin-bottom: 12px;
-  color: var(--accent);
 }
-.identity-note > span:last-child {
-  font-size: 12px;
-  line-height: 1.9;
-  color: #c1cbb3;
+.identity-note .paper-copy > span {
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.8;
 }
 .story-grid,
 .resume-grid {
@@ -1808,7 +1765,7 @@ details[open] summary > span {
   padding-block: 80px;
 }
 .contact-page h1 {
-  font-size: clamp(50px, 5.5vw, 76px);
+  font-size: clamp(50px, 5.15vw, 74px);
   letter-spacing: -3.7px;
   line-height: 1.1;
   margin-top: 26px;
@@ -1817,8 +1774,13 @@ details[open] summary > span {
   max-width: 465px;
   font-size: 16px;
 }
+.about-intro .button,
 .contact-page-copy > .button {
   margin-top: 30px;
+}
+.page-cta .button .arrow,
+.contact-page-copy .button .arrow {
+  rotate: -45deg;
 }
 .contact-location {
   display: flex;
@@ -1829,18 +1791,30 @@ details[open] summary > span {
   margin-top: 40px;
 }
 .contact-panel {
-  background: #20271a;
-  border: 1px solid #404d32;
-  border-radius: 10px;
-  padding: 35px;
+  background: #ffc5a0;
+  padding: 32px 35px 23px;
 }
-.contact-illustration {
-  color: var(--accent);
-  font-size: 75px;
-  display: block;
-  margin-bottom: 32px;
-  transform: rotate(-12deg);
-  width: fit-content;
+.contact-panel .eyebrow {
+  color: #553748;
+}
+.contact-panel .email-row,
+.contact-panel .email-row button,
+.contact-panel .copy-status,
+.contact-panel .text-link:hover,
+.contact-panel-note a {
+  color: #30253a;
+}
+.contact-panel .email-row a:hover,
+.contact-panel-note a:hover {
+  text-decoration: underline;
+}
+.contact-panel .email-row button {
+  border: 1px solid #30253a4a;
+  border-radius: 50%;
+  padding: 11px;
+}
+.contact-panel .email-row button:hover {
+  background-color: #fff5da88;
 }
 .contact-panel h2 {
   font-size: 31px;
@@ -1849,7 +1823,7 @@ details[open] summary > span {
   margin: 15px 0 28px;
 }
 .contact-method {
-  border-top: 1px solid #465339;
+  border-top: 1px solid #30253a44;
   padding-top: 20px;
   margin-top: 18px;
 }
@@ -1877,11 +1851,11 @@ details[open] summary > span {
 .contact-panel-note {
   font-size: 11px;
   line-height: 1.9;
-  color: #a1ae92;
+  color: #553748;
   margin-top: 24px;
 }
 .contact-panel-note a {
-  color: #e0e8d4;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 13px;
@@ -1975,18 +1949,12 @@ details[open] summary > span {
     gap: 40px 32px;
   }
   .ece-hero h1 {
-    font-size: 55px;
+    font-size: clamp(42px, 5.4vw, 55px);
     letter-spacing: -3px;
   }
   .ece-hero .hero-actions {
     gap: 18px;
     flex-wrap: wrap;
-  }
-  .curiosity-card {
-    padding: 23px;
-  }
-  .curiosity-card > p {
-    font-size: 23px;
   }
   .technology-grid {
     gap: 55px;
@@ -1995,11 +1963,11 @@ details[open] summary > span {
     font-size: 56px;
   }
   .about-intro {
-    grid-template-columns: 1fr 200px;
+    grid-template-columns: minmax(0, 1fr) 31%;
     gap: 36px;
   }
   .page-intro h1 {
-    font-size: 54px;
+    font-size: clamp(40px, 5vw, 54px);
     letter-spacing: -2.8px;
   }
   .story-grid,
@@ -2014,7 +1982,7 @@ details[open] summary > span {
     grid-template-columns: 1fr 1fr;
   }
   .contact-page h1 {
-    font-size: 58px;
+    font-size: clamp(40px, 5.4vw, 58px);
     letter-spacing: -3px;
   }
   .contact-panel {
@@ -2026,9 +1994,9 @@ details[open] summary > span {
 }
 @media (max-width: 760px) {
   .ece-hero {
-    grid-template-columns: 1fr;
-    padding-top: 38px;
-    gap: 38px;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 30px;
+    gap: 32px;
   }
   .ece-hero h1 {
     font-size: clamp(38px, 7.9vw, 57px);
@@ -2046,21 +2014,15 @@ details[open] summary > span {
     font-size: 13px;
   }
   .ece-hero .hero-actions {
-    gap: 22px;
+    gap: 12px 22px;
   }
   .ece-hero .hero-note {
-    margin-top: 22px;
+    display: none;
   }
   .curiosity-artwork {
     width: min(100%, 430px);
     justify-self: center;
     padding: 5px 9px 0;
-  }
-  .curiosity-card {
-    padding: 23px;
-  }
-  .curiosity-card > p {
-    font-size: 24px;
   }
   .curiosity-artwork figcaption {
     font-size: 9px;
@@ -2148,23 +2110,13 @@ details[open] summary > span {
     margin-top: 22px;
   }
   .identity-note {
-    transform: none;
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    gap: 5px 24px;
-    padding: 22px;
+    width: min(96%, 390px);
+    margin: 0 auto;
+    padding: 24px;
+    transform: rotate(-2deg);
   }
   .identity-monogram {
-    grid-row: 1/3;
-    font-size: 70px;
-    margin: 0;
-    align-self: center;
-  }
-  .identity-note > p {
-    margin: 0;
-  }
-  .identity-note > span:last-child {
-    font-size: 11px;
+    font-size: min(18vw, 78px);
   }
   .story-grid,
   .resume-grid,
@@ -2214,7 +2166,7 @@ details[open] summary > span {
     min-height: 0;
   }
   .contact-page h1 {
-    font-size: clamp(42px, 9vw, 60px);
+    font-size: min(11.4vw, clamp(42px, 9vw, 60px));
     letter-spacing: -2.4px;
     margin-top: 24px;
   }
@@ -2226,11 +2178,7 @@ details[open] summary > span {
     font-size: 10px;
   }
   .contact-panel {
-    padding: 27px;
-  }
-  .contact-illustration {
-    font-size: 58px;
-    margin-bottom: 26px;
+    padding: clamp(20px, 6vw, 27px);
   }
   .contact-panel h2 {
     font-size: 30px;

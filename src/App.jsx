@@ -8,6 +8,7 @@ import {
   certificates,
 } from "./content.js";
 import MagicCursor from "./MagicCursor.jsx";
+import { CuriosityArtwork, PaperScene } from "./PaperScene.jsx";
 const { github, email } = profile;
 const palettes = [
   { name: "Sunshine", color: "#e8ed71", ink: "#1b2118" },
@@ -240,8 +241,8 @@ function Projects() {
           <a
             href="#portfolio-details"
             className="project-visual portfolio-visual"
-            aria-label="Read about the personal portfolio"
           >
+            <span className="sr-only">Read about the personal portfolio</span>
             <PortfolioPreview />
             <span className="visual-badge">YOU’RE HERE</span>
           </a>
@@ -292,12 +293,9 @@ function Projects() {
           </div>
         </article>
         <article className="project-card">
-          <a
-            href="#yeti-details"
-            className="project-visual yeti-visual"
-            aria-label="Read about the Yeti login interface"
-          >
-            <div className="yeti-form-preview">
+          <a href="#yeti-details" className="project-visual yeti-visual">
+            <span className="sr-only">Read about the Yeti login interface</span>
+            <div className="yeti-form-preview" aria-hidden="true">
               <img
                 src="/yeti.svg"
                 width="200"
@@ -348,8 +346,8 @@ function Projects() {
                 </p>
                 <p>
                   <strong>The scope</strong>A browser-based demo using Darin
-                  Senneff’s Yeti illustration. The sample fields clear when
-                  you finish.
+                  Senneff’s Yeti illustration. The sample fields clear when you
+                  finish.
                 </p>
               </div>
             </details>
@@ -386,7 +384,7 @@ function Projects() {
 
 function Brand() {
   return (
-    <a href="/" className="brand" aria-label="Het Patel, home">
+    <a href="/" className="brand" aria-label="hp. Het Patel, home">
       <span className="brand-mark">
         hp<span>.</span>
       </span>
@@ -412,6 +410,9 @@ function Header({ page }) {
               aria-current={page === key ? "page" : undefined}
             >
               {label}
+              {page === key && (
+                <span className="nav-marker" aria-hidden="true" />
+              )}
             </a>
           ))}
         </nav>
@@ -420,124 +421,6 @@ function Header({ page }) {
         </a>
       </div>
     </header>
-  );
-}
-
-function CuriosityArtwork() {
-  return (
-    <figure className="curiosity-artwork">
-      <div className="curiosity-card">
-        <div className="artwork-label">
-          <span>CARE + CURIOSITY</span>
-          <span aria-hidden="true">↗</span>
-        </div>
-        <svg
-          viewBox="0 0 380 260"
-          role="img"
-          aria-label="A playful flower, sun, and building blocks representing growth and learning"
-        >
-          <circle cx="288" cy="62" r="42" fill="#e8ed71" />
-          <path
-            d="M272 61q6 8 12 0m13 0q6 8 12 0M279 76q11 10 22 0"
-            fill="none"
-            stroke="#323a27"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <path
-            d="M105 215V110"
-            stroke="#3e6651"
-            strokeWidth="12"
-            strokeLinecap="round"
-          />
-          <path
-            d="M104 187c-41 0-57-22-58-43 34-2 58 12 58 43m3-28c41 0 57-22 58-43-34-2-58 12-58 43"
-            fill="#527b5c"
-          />
-          <g fill="#f4ad98">
-            <ellipse cx="105" cy="56" rx="23" ry="40" />
-            <ellipse
-              cx="105"
-              cy="56"
-              rx="23"
-              ry="40"
-              transform="rotate(60 105 93)"
-            />
-            <ellipse
-              cx="105"
-              cy="56"
-              rx="23"
-              ry="40"
-              transform="rotate(120 105 93)"
-            />
-            <ellipse
-              cx="105"
-              cy="56"
-              rx="23"
-              ry="40"
-              transform="rotate(180 105 93)"
-            />
-            <ellipse
-              cx="105"
-              cy="56"
-              rx="23"
-              ry="40"
-              transform="rotate(240 105 93)"
-            />
-            <ellipse
-              cx="105"
-              cy="56"
-              rx="23"
-              ry="40"
-              transform="rotate(300 105 93)"
-            />
-          </g>
-          <circle cx="105" cy="93" r="22" fill="#faf2dc" />
-          <rect
-            x="209"
-            y="172"
-            width="69"
-            height="69"
-            rx="8"
-            fill="#faf2dc"
-            transform="rotate(-8 243 206)"
-          />
-          <rect
-            x="283"
-            y="172"
-            width="69"
-            height="69"
-            rx="8"
-            fill="#e8ed71"
-            transform="rotate(7 317 206)"
-          />
-          <path
-            d="M232 147v-20a32 32 0 0 1 64 0v20"
-            fill="none"
-            stroke="#8562a9"
-            strokeWidth="25"
-          />
-          <path
-            d="M186 34v22m-11-11h22M344 117v18m-9-9h18"
-            stroke="#8562a9"
-            strokeWidth="4"
-            strokeLinecap="round"
-          />
-        </svg>
-        <p>
-          A little care.
-          <br />
-          <strong>A world of possibility.</strong>
-        </p>
-        <div className="artwork-bottom">
-          <span>LISTEN · EXPLORE · GROW</span>
-          <span>✦</span>
-        </div>
-      </div>
-      <figcaption>
-        <span className="note-line" /> Growing as an educator. Staying curious.
-      </figcaption>
-    </figure>
   );
 }
 
@@ -553,7 +436,7 @@ function PageCTA({
         <p>{description}</p>
       </div>
       <a href="/contact" className="button button-primary">
-        Get in touch <Arrow diagonal />
+        <span>Get in touch</span> <Arrow />
       </a>
     </section>
   );
@@ -593,7 +476,7 @@ function HomePage() {
           </p>
           <div className="hero-actions">
             <a href="/about" className="button button-primary">
-              Get to know me <Arrow />
+              <span>Get to know me</span> <Arrow />
             </a>
             <a href="#projects" className="text-link">
               My tech projects <Arrow diagonal />
@@ -723,19 +606,25 @@ function AboutPage() {
             I’m Het, an Early Childhood Education student with a background in
             technology and a love of helping people learn.
           </p>
+          <a href="/contact" className="button button-primary">
+            <span>Get in touch</span> <Arrow />
+          </a>
         </div>
-        <aside className="identity-note">
+        <aside className="identity-note paper-card">
+          <PaperScene scene="about" />
           <span className="identity-monogram" aria-hidden="true">
             hp<span>.</span>
           </span>
-          <p>HET PATEL</p>
-          <span>
-            ECE student
-            <br />
-            Technology enthusiast
-            <br />
-            Hamilton, Ontario
-          </span>
+          <div className="paper-copy">
+            <p>HET PATEL</p>
+            <span>
+              ECE student
+              <br />
+              Technology enthusiast
+              <br />
+              Hamilton, Ontario
+            </span>
+          </div>
         </aside>
       </section>
       <section
@@ -893,62 +782,62 @@ function ContactPage() {
           href={`mailto:${email}?subject=Hello%20Het`}
           className="button button-primary"
         >
-          Send me an email <Arrow diagonal />
+          <span>Send me an email</span> <Arrow />
         </a>
         <div className="contact-location">
           <span className="status-dot" />
           <span>Based in Hamilton, Ontario, Canada.</span>
         </div>
       </div>
-      <div className="contact-panel">
-        <span className="contact-illustration" aria-hidden="true">
-          <Spark />
-        </span>
-        <p className="eyebrow">LET’S CONNECT</p>
-        <h2>
-          A simple hello
-          <br />
-          is a great start.
-        </h2>
-        <div className="contact-method">
-          <span className="eyebrow">EMAIL</span>
-          <div className="email-row">
-            <a href={`mailto:${email}`}>{email}</a>
-            <button
-              type="button"
-              onClick={copyEmail}
-              aria-label="Copy email address"
-            >
-              <svg
-                className="icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                aria-hidden="true"
+      <div className="contact-panel paper-card">
+        <PaperScene scene="contact" />
+        <div className="paper-copy">
+          <p className="eyebrow">LET’S CONNECT</p>
+          <h2>
+            A simple hello
+            <br />
+            is a great start.
+          </h2>
+          <div className="contact-method">
+            <span className="eyebrow">EMAIL</span>
+            <div className="email-row">
+              <a href={`mailto:${email}`}>{email}</a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
               >
-                <rect x="8" y="8" width="12" height="12" rx="2" />
-                <path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3" />
-              </svg>
-            </button>
+                <svg
+                  className="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  aria-hidden="true"
+                >
+                  <rect x="8" y="8" width="12" height="12" rx="2" />
+                  <path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <p className="copy-status" role="status">
+              {copyStatus}
+            </p>
           </div>
-          <p className="copy-status" role="status">
-            {copyStatus}
+          <div className="contact-method">
+            <span className="eyebrow">THE TECHNOLOGY SIDE</span>
+            <ExternalLink href={github} className="text-link">
+              <GithubIcon /> Explore my GitHub <Arrow diagonal />
+            </ExternalLink>
+          </div>
+          <p className="contact-panel-note">
+            Interested in my background?
+            <br />
+            <a href="/about">
+              Get to know me <Arrow diagonal />
+            </a>
           </p>
         </div>
-        <div className="contact-method">
-          <span className="eyebrow">THE TECHNOLOGY SIDE</span>
-          <ExternalLink href={github} className="text-link">
-            <GithubIcon /> Explore my GitHub <Arrow diagonal />
-          </ExternalLink>
-        </div>
-        <p className="contact-panel-note">
-          Interested in my background?
-          <br />
-          <a href="/about">
-            Get to know me <Arrow diagonal />
-          </a>
-        </p>
       </div>
     </section>
   );
@@ -974,6 +863,25 @@ function NotFoundPage() {
 }
 
 function App({ page = "home" }) {
+  useEffect(() => {
+    // A visitor can follow the sticky navigation from anywhere on a long page.
+    // Only match the visible intro or closing invitation to the next page.
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.toggleAttribute("data-offscreen", !entry.isIntersecting);
+        }
+      },
+      { rootMargin: "-80px 0px 0px" },
+    );
+    for (const section of document.querySelectorAll(
+      "main > section:first-child, .page-cta",
+    )) {
+      observer.observe(section);
+    }
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     const meta = pages[page];
     document.title = meta.title;

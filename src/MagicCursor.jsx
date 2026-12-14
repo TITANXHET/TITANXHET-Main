@@ -192,10 +192,15 @@ export default function MagicCursor() {
           type="button"
           className="magic-toggle"
           aria-pressed={enabled}
-          aria-label="Magical cursor"
           onClick={toggle}
         >
-          <span aria-hidden="true">✦</span> Magic {enabled ? "on" : "off"}
+          <span aria-hidden="true">✦</span> Magical cursor
+          <span
+            className={`toggle-track ${enabled ? "on" : ""}`}
+            aria-hidden="true"
+          >
+            <span />
+          </span>
         </button>
       )}
       {eligible && enabled && (
