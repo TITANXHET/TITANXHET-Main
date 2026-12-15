@@ -1,26 +1,28 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Sun } from "./Sun.jsx";
+import { SunWalk } from "./SunWalk.jsx";
 
 // A piece keeps its own centre, angle and size across illustrations. Coordinates
 // are in a 440-unit-wide frame. The same pieces travel between documents, too.
 const poses = {
   grow: {
-    sun: [362, 61, 96, 9],
-    stem: [106, 178, 147, -2],
-    flower: [103, 99, 169, -12],
-    brick: [245, 215, 77],
-    tile: [322, 215, 77],
-    roof: [388, 221, 57, 0, 65],
-    arch: [283, 127, 137, 0, 99],
-    star: [213, 43, 45, 10],
-    glint: [397, 151, 30, -5],
+    sun: [212, 134, 227, -9],
+    stem: [48, 277, 78, -4, 88],
+    flower: [43, 240, 69, -12],
+    brick: [383, 289, 61, 0, 57],
+    tile: [388, 233, 55, 6],
+    roof: [393, 180, 60, 6, 51],
+    arch: [350, 283, 0],
+    star: [133, 39, 32, -6],
+    glint: [91, 205, 24, 9],
   },
   build: {
     sun: [374, 58, 96, -9],
-    stem: [48, 214, 83, 0],
-    flower: [47, 153, 89, 13],
+    stem: [42, 214, 76, 0],
+    flower: [41, 153, 76, 13],
     brick: [139, 197, 78, 0, 112],
     tile: [349, 197, 78, 0, 112],
-    roof: [244, 87, 310, 0, 108],
+    roof: [244, 87, 300, 0, 108],
     arch: [244, 197, 132, 0, 112],
     star: [106, 60, 51, -15],
     glint: [411, 168, 30, 12],
@@ -57,61 +59,48 @@ const poses = {
   },
 };
 
-function Face() {
-  return (
-    <g fill="none" stroke="#30253a" strokeWidth="3.5" strokeLinecap="round">
-      <path d="M29 46q5 8 10 0m22 0q5 8 10 0M39 60q11 13 22 0" />
-      <path stroke="#f79961" strokeWidth="6" d="M25 57h4m42 0h4" />
-    </g>
-  );
-}
-
 const pieces = {
-  sun: (
-    <>
-      <circle cx="50" cy="50" r="48" fill="#f5ed69" />
-      <Face />
-    </>
-  ),
+  sun: <Sun />,
   stem: (
-    <g fill="#216450">
+    <g fill="#499b56" stroke="#191915" strokeWidth="3">
       <path
         d="M48 99Q52 52 46 1"
-        stroke="#205746"
+        stroke="#191915"
         strokeWidth="7"
         fill="none"
       />
       <path d="M49 87Q4 88 3 45Q48 45 49 87" />
-      <path d="M49 70Q50 28 97 28Q96 68 49 70" fill="#368461" />
+      <path d="M49 70Q50 28 97 28Q96 68 49 70" fill="#6db757" />
       <path
         d="M17 58 48 86M82 40 51 67"
         fill="none"
-        stroke="#a0c674"
+        stroke="#191915"
         strokeWidth="1.8"
       />
     </g>
   ),
   flower: (
     <>
-      <g fill="#ff8966">
-        {Array.from({ length: 8 }, (_, i) => (
-          <ellipse
-            key={i}
-            cx="50"
-            cy="25"
-            rx="14.5"
-            ry="24.5"
-            transform={`rotate(${i * 45} 50 50)`}
-          />
-        ))}
-      </g>
-      <circle cx="50" cy="50" r="20" fill="#fff6ce" />
-      <g fill="#30253a">
+      <path
+        fill="#ff684b"
+        stroke="#191915"
+        strokeWidth="3"
+        d="M33 19C35-3 63-5 67 18C85 5 103 27 85 43C107 49 98 80 76 74C83 96 55 108 46 86C31 107 6 86 20 69C-3 69-2 36 17 36C9 21 22 11 33 19Z"
+      />
+      <circle
+        stroke="#191915"
+        strokeWidth="2.8"
+        cx="50"
+        cy="50"
+        r="21"
+        fill="#ffda52"
+      />
+      <g fill="#191915">
         <ellipse cx="43" cy="47" rx="1.9" ry="2.8" />
         <ellipse cx="57" cy="47" rx="1.9" ry="2.8" />
         <path
           d="M44 55q6 7 12 0"
-          stroke="#30253a"
+          stroke="#191915"
           strokeWidth="2.4"
           strokeLinecap="round"
           fill="none"
@@ -119,40 +108,59 @@ const pieces = {
       </g>
     </>
   ),
-  brick: <rect width="100" height="100" rx="6" fill="#fff5da" />,
+  brick: (
+    <rect
+      width="100"
+      height="100"
+      rx="3"
+      fill="#7fb9f6"
+      stroke="#191915"
+      strokeWidth="4"
+    />
+  ),
   tile: (
     <>
-      <rect width="100" height="100" rx="6" fill="#e6ef6a" />
-      <circle className="tile-window" cx="50" cy="50" r="27" fill="#EB9355" />
+      <rect
+        width="100"
+        height="100"
+        rx="4"
+        fill="#ffbecf"
+        stroke="#191915"
+        strokeWidth="4"
+      />
+      <circle className="tile-window" cx="50" cy="50" r="27" fill="#e74f31" />
     </>
   ),
   roof: (
     <path
       d="M0 100 50 0 100 100Z"
-      fill="#f67048"
-      stroke="#f67048"
-      strokeWidth="1"
+      fill="#345bfc"
+      stroke="#191915"
+      strokeWidth="4"
       strokeLinejoin="round"
     />
   ),
   arch: (
     <path
       d="M0 100V65a50 64 0 0 1 100 0v35H71V65a21 27 0 0 0-42 0v35Z"
-      fill="#7351ae"
+      fill="#ff684b"
+      stroke="#191915"
+      strokeWidth="3"
     />
   ),
   star: (
     <path
-      d="M50 5v90M5 50h90M18 18l64 64M18 82l64-64"
-      stroke="#362744"
-      strokeWidth="11"
-      strokeLinecap="round"
+      d="M50 0Q56 41 94 50Q56 57 50 100Q44 57 6 50Q44 41 50 0"
+      stroke="#191915"
+      strokeWidth="7"
+      strokeLinejoin="round"
+      fill="#ffcc33"
     />
   ),
   glint: (
     <path
       d="M50 0Q55 44 100 50Q55 56 50 100Q45 56 0 50Q45 44 50 0"
-      fill="#fff9e2"
+      fill="#191915"
     />
   ),
   train: (
@@ -161,7 +169,7 @@ const pieces = {
       <rect x="338" y="91" width="51" height="17" rx="6" fill="#344641" />
       <path
         d="M368 74q-24-10 0-21t-1-23"
-        stroke="#fff5da"
+        stroke="#7980b2"
         strokeWidth="10"
         strokeLinecap="round"
         fill="none"
@@ -181,14 +189,14 @@ const scenes = [
   {
     key: "grow",
     label: "Grow",
-    alt: "A flower growing beside a tower of blocks",
+    alt: "A smiling sun carrying a book past a flower and a tower of blocks",
     line: "A little care.",
     bold: "A world of possibility.",
   },
   {
     key: "build",
     label: "Build",
-    alt: "The blocks form a house with a violet doorway",
+    alt: "The blocks form a house with a orange doorway",
     line: "I build with blocks.",
     bold: "And with code.",
   },
@@ -211,9 +219,33 @@ export function PaperScene({ scene }) {
         </svg>
       ) : (
         scene !== "about" && (
-          <svg className="flight-path" viewBox="0 0 440 272">
-            <path d="M8 175C40 37 218 176 242 88S122 103 247 66Q340 42 408 123" />
-          </svg>
+          <>
+            <svg className="flight-path" viewBox="0 0 440 345">
+              <path
+                strokeDasharray="5 5"
+                d="M281 36c24 1 77 62 87 36 13-32-70 4-9 40q23 13 56-49"
+              />
+              <g strokeWidth="2.3" strokeLinejoin="round">
+                <path
+                  fill="#fffdf5"
+                  d="M363 24 433 9 404 62 393 42 381 51 382 35Z"
+                />
+                <path fill="#95b5ff" d="M381 51 382 35 433 9 393 42Z" />
+                <path d="M381 51 393 42" />
+                <path
+                  d="M32 106 17 99m20-5L25 80m21 5-4-11M119 245l-17-5m15-5-8-5"
+                  strokeWidth="3"
+                />
+                <path
+                  fill="#ff7050"
+                  d="M303 62q-17-27 4-16 7-13 13-4 4 7-17 20Z"
+                />
+                <path d="M72 30v20m-10-10h20M353 119v16m-8-8h16M14 175v13m-7-6h14" />
+                <path d="M22 318h60m-18-1q3-13 9-17m-8 16-2-12m341-6q5-18 16-20m-12 20q7-10 16-10" />
+              </g>
+            </svg>
+            <SunWalk />
+          </>
         )
       )}
       {Object.entries(pieces).map(([name, drawing]) => {
@@ -221,29 +253,34 @@ export function PaperScene({ scene }) {
         if (!point && (scene === "about" || scene === "contact")) return null;
         // Keep the wheels mounted so a mid-animation direction change reverses smoothly.
         const [x, y, width, angle = 0, height = width] = point || [220, 205, 0];
+        const top = scene === "play" || scene === "build" ? y + 45 : y;
         return (
           <span
             key={name}
             className={`paper-piece piece-${name}`}
             style={{
               "--piece-name": `paper-${name}`,
-              "--pose": `translate(${x - 50}%, ${y - 50}%) rotate(${angle}deg) scale(${width / 100}, ${height / 100})`,
+              "--pose": `translate(${x - 50}%, ${top - 50}%) rotate(${angle}deg) scale(${width / 100}, ${height / 100})`,
             }}
           >
-            <svg
-              viewBox={name === "train" ? "0 0 440 272" : "0 0 100 100"}
-              preserveAspectRatio="none"
-            >
-              {drawing}
-              {scene === "contact" && name === "brick" && (
-                <path
-                  d="M1 3 50 53 99 3M2 97l36-56m60 56L62 41"
-                  stroke="#c5997e"
-                  strokeWidth="2"
-                  fill="none"
-                />
-              )}
-            </svg>
+            {name === "sun" ? (
+              drawing
+            ) : (
+              <svg
+                viewBox={name === "train" ? "0 0 440 272" : "0 0 100 100"}
+                preserveAspectRatio="none"
+              >
+                {drawing}
+                {scene === "contact" && name === "brick" && (
+                  <path
+                    d="M1 3 50 53 99 3M2 97l36-56m60 56L62 41"
+                    stroke="#191915"
+                    strokeWidth="2"
+                    fill="none"
+                  />
+                )}
+              </svg>
+            )}
           </span>
         );
       })}
@@ -254,15 +291,36 @@ export function PaperScene({ scene }) {
 export function CuriosityArtwork() {
   const [index, select] = useState(0);
   const scene = scenes[index];
+  const swipe = useRef(null);
+  function startSwipe(event) {
+    if (
+      event.pointerType === "touch" &&
+      event.isPrimary &&
+      event.target.closest(".paper-scene")
+    ) {
+      swipe.current = event.clientX;
+    }
+  }
+  function endSwipe(event) {
+    if (swipe.current == null || !event.isPrimary) return;
+    const distance = swipe.current - event.clientX;
+    swipe.current = null;
+    if (Math.abs(distance) > 50) {
+      select((index + Math.sign(distance) + scenes.length) % scenes.length);
+    }
+  }
   return (
-    <figure className="curiosity-artwork">
+    <figure
+      className="curiosity-artwork"
+      onPointerDown={startSwipe}
+      onPointerUp={endSwipe}
+      onPointerCancel={() => {
+        swipe.current = null;
+      }}
+    >
       <div className="curiosity-card paper-card" data-scene={scene.key}>
-        <div className="artwork-label">
-          <span>Care + curiosity</span>
-          <span aria-hidden="true">0{index + 1} / 03</span>
-        </div>
         <PaperScene scene={scene.key} />
-        <div className="paper-copy" aria-live="polite" aria-atomic="true">
+        <div className="sr-only" aria-live="polite" aria-atomic="true">
           <p className="scene-caption" key={scene.key}>
             <span className="sr-only">{scene.alt}. </span>
             {scene.line}
@@ -308,8 +366,18 @@ export function CuriosityArtwork() {
           </button>
         </div>
       </div>
-      <figcaption>
-        <span className="note-line" /> Growing as an educator. Staying curious.
+      <figcaption aria-hidden="true">
+        Try me!
+        <svg
+          viewBox="0 0 60 28"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M56 2Q46 29 5 19m11-7L4 19l10 8" />
+        </svg>
       </figcaption>
     </figure>
   );

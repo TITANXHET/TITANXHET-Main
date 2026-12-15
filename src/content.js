@@ -8,21 +8,21 @@ export const profile = {
 export const pages = {
   home: {
     path: "/",
-    title: "Het Patel | ECE Student & Technology Enthusiast",
+    title: "Het Patel | Early Childhood Education & Web Projects",
     description:
-      "Meet Het Patel, an Early Childhood Education student at Mohawk College in Hamilton, Ontario, with a background in IT and a love of learning, creativity, and technology.",
+      "Meet Het Patel, an Early Childhood Education student at Mohawk College in Hamilton, Ontario. Explore Het’s approach to learning and try interactive web projects.",
   },
   about: {
     path: "/about",
-    title: "About Het | Education, Experience & Interests",
+    title: "About Het Patel | Education, Experience & Training",
     description:
-      "Get to know Het Patel: Early Childhood Education at Mohawk College, an Information Technology diploma, teaching experience, skills, and training.",
+      "Follow Het Patel’s path from an IT diploma at Ganpat University and teaching English to studying Early Childhood Education at Mohawk College.",
   },
   contact: {
     path: "/contact",
-    title: "Contact Het Patel | Let's Connect",
+    title: "Contact Het Patel | Hamilton, Ontario",
     description:
-      "Get in touch with Het Patel in Hamilton, Ontario, about early childhood education, opportunities, technology, or a creative idea.",
+      "Email Het Patel in Hamilton, Ontario, to discuss early childhood education or a creative project. Explore Het’s work on GitHub.",
   },
   "not-found": {
     path: "/404",

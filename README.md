@@ -6,7 +6,7 @@ An ECE portfolio with a technology side: résumé-based education and experience
 
 - `/` introduces Het's ECE focus, approach, and technology interests.
 - `/about` contains education, work experience, skills, and training.
-- `/contact` offers email and GitHub contact with a copy-email button.
+- `/contact` offers email, a local draft composer, address copying, and GitHub contact.
 
 Each page is rendered into its own HTML file at build time and hydrated with React. Standard links support direct visits, refresh, browser history, and keyboard navigation. Vercel's `cleanUrls` serves `/about` and `/contact` without file extensions.
 
@@ -26,18 +26,26 @@ npm run check
 npm audit --audit-level=high
 ```
 
-The build fails on a React render error. Checks validate every page's content, page links, anchors, contact information, metadata, assets, sitemap, and a 100 KB gzip budget for JavaScript and CSS. Vercel and GitHub Actions run these checks before deployment/after pushes respectively. Dependencies and build outputs stay out of version control.
+The build fails on a React render error. Checks validate every page's content, page links, anchors, contact information, metadata, structured data, assets, sitemap, and a 100 KB gzip budget for JavaScript and CSS. Vercel and GitHub Actions run these checks before deployment/after pushes respectively. Dependencies and build outputs stay out of version control.
 
 ## Content and interactions
 
-`src/content.js` stores contact details, page metadata, education, experience, skills, and training. Page components live in `src/App.jsx`; styles live in `src/index.css`. The supplied résumé informs the professional content. The original PDF, residential address, personal phone number, and referee contact information are not published.
+`src/content.js` stores contact details, page metadata, education, experience, skills, and training. Page components live in `src/App.jsx`. Project previews and playground controls are in `src/Projects.jsx`. Global layout and type styles live in `src/index.css`. The supplied résumé informs the professional content. The original PDF, residential address, personal phone number, and referee contact information are not published.
 
-The Home illustration switches between Grow, Build, and Play. `src/PaperScene.jsx` defines the paper pieces and their positions, with styles in `src/paper.css`. Each piece keeps a unique name so the browser can move it between Home, About, and Contact. `index.html` opts into same-origin view transitions and `src/motion.css` sets their timing. Regular links handle navigation and history. With reduced motion enabled, the controls switch scenes immediately and pages load without animation.
+The Home illustration switches between Grow, Build, and Play with buttons or a horizontal swipe. The walking character is in `src/Sun.jsx` and `src/SunWalk.jsx`. `src/PaperScene.jsx` defines the paper pieces and their positions, with styles in `src/paper.css`. Each piece keeps a unique name so the browser can move it between Home, About, and Contact. `index.html` opts into same-origin view transitions and `src/motion.css` sets their timing. Regular links handle navigation and history. With reduced motion enabled, the controls switch scenes immediately and pages load without animation.
 
 `src/MagicCursor.jsx` adds a decorative glow and fading star trail only for desktop viewports with a fine pointer. It respects reduced-motion preferences, preserves the system cursor, never captures clicks, and stops drawing when idle. A footer toggle saves the visitor's preference locally. Touch/mobile layouts have no cursor effect.
 
-The Yeti illustration comes from the existing [Yeti login interface repository](https://github.com/TITANXHET/yeti-login-page-TITANXHET), presented as an animation study rather than an authentication service. The portfolio mockup and ECE artwork are illustrations. Fonts are served locally; Manrope includes its OFL license through Fontsource.
+The Yeti illustration comes from the existing [Yeti login interface repository](https://github.com/TITANXHET/yeti-login-page-TITANXHET), presented as an animation study rather than an authentication service. The portfolio mockup and ECE artwork are illustrations.
 
-## Current dependency advisory
+“Let’s talk” and “Write a message” open a native dialog. `src/MessageDialog.jsx` validates a draft and passes the subject and message to the visitor’s email client via `mailto:`. The visitor sends it there. Webmail users can copy the message. There is no server submission, tracking, or draft storage. Direct email links also work without JavaScript.
 
-As of 2026-11-17, the full dependency audit reports [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) in Picomatch, a transitive dependency of the Vite build tools. No patched release is currently published. The deployed site is static HTML, CSS, and browser JavaScript; Picomatch is not part of the deployed runtime, and the production-dependency audit is clean. The full audit remains enabled in CI and will report this issue until an upstream fix is available. Do not apply the audit's suggested forced Vite downgrade without reviewing compatibility and other advisories.
+## Assets and delivery
+
+Manrope, Fraunces and Caveat are served locally. The font licenses are in `public/font-licenses.txt`. The small Caveat file covers only the greeting and illustration prompt. When editing that lettering, regenerate the subset with FontTools and Brotli from the Latin 700 WOFF2 in `@fontsource/caveat@5.3.1`.
+
+```sh
+pyftsubset caveat-latin-700-normal.woff2 --text='Hey, I’m Het! Try me!' --flavor=woff2 --output-file=src/caveat-greeting.woff2
+```
+
+The 1200 × 630 social card is `public/social-preview-ece.png`. The prerender step creates metadata and JSON-LD for indexable pages. Vercel serves the security headers defined in `vercel.json` and caches fingerprinted files under `/assets/` for a year. Keep the dependency audit enabled in CI and review proposed upgrades before changing toolchain versions.

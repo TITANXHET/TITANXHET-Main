@@ -39,12 +39,43 @@ for (const [page, html] of Object.entries(rendered)) {
     html,
     /href="#(?:about|contact)"|Coming soon|\/vite\.svg|<!--app-html-->/,
   );
+  const url = `https://titanxhet.vercel.app${pages[page].path}`;
   assert.ok(
-    html.includes(`href="https://titanxhet.vercel.app${pages[page].path}"`),
+    html.includes(`rel="canonical" href="${url}"`),
     `${page}: wrong canonical.`,
   );
-  assert.match(html, /name="description"/);
+  assert.ok(html.includes(`property="og:url" content="${url}"`));
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title && description, `${page}: missing page metadata.`);
+  assert.ok(html.includes(`property="og:title" content="${title}"`));
+  assert.ok(
+    html.includes(`name="twitter:description" content="${description}"`),
+  );
+  const data = html.match(
+    /<script type="application\/ld\+json">([^<]+)<\/script>/,
+  )?.[1];
+  if (page === "not-found") {
+    assert.equal(data, undefined);
+  } else {
+    assert.ok(data, `${page}: missing JSON-LD.`);
+    const graph = JSON.parse(data)["@graph"];
+    const person = graph.find((item) => item["@type"] === "Person");
+    const site = graph.find((item) => item["@type"] === "WebSite");
+    const entry = graph.find((item) => item["@type"].endsWith("Page"));
+    assert.equal(person.name, profile.name);
+    assert.equal(entry.mainEntity["@id"], person["@id"]);
+    assert.equal(entry.isPartOf["@id"], site["@id"]);
+    assert.equal(entry.url, url);
+    assert.equal(entry.name, pages[page].title);
+  }
   assert.match(html, /property="og:image"/);
+  assert.match(html, /<dialog [^>]*aria-labelledby="message-title"/);
+  assert.match(html, /<form method="dialog"/);
+  assert.match(html, /<textarea [^>]*required=""[^>]*maxLength="1200"/i);
+  for (const id of ["topic", "message"]) {
+    assert.ok(html.includes(`for="${id}"`) && html.includes(`id="${id}"`));
+  }
   assert.match(html, /social-preview-ece\.png/);
   for (const [, asset] of html.matchAll(
     /(?:src|href)="(\/(?:assets\/[^"#?]+|[^"#?]+\.(?:svg|png)))"/g,
@@ -91,10 +122,16 @@ assert.match(rendered["not-found"], /content="noindex"/);
 assert.equal(pageFromPath("/about/"), "about");
 assert.equal(pageFromPath("/contact.html"), "contact");
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
+const robots = await readFile("dist/robots.txt", "utf8");
+assert.ok(robots.includes("Sitemap: https://titanxhet.vercel.app/sitemap.xml"));
+assert.doesNotMatch(sitemap, /\/404/);
 for (const page of ["home", "about", "contact"])
   assert.ok(
     sitemap.includes(`https://titanxhet.vercel.app${pages[page].path}</loc>`),
   );
+const card = await readFile("dist/social-preview-ece.png");
+assert.equal(card.readUInt32BE(16), 1200, "Social card width");
+assert.equal(card.readUInt32BE(20), 630, "Social card height");
 const assets = await readdir("dist/assets");
 let gzipBytes = 0;
 for (const asset of assets.filter((name) => /\.(js|css)$/.test(name)))

@@ -1,74 +1,23 @@
 .paper-card {
   position: relative;
   isolation: isolate;
-  color: #30253a;
-  border-radius: 18px;
-  box-shadow:
-    8px 10px 0 #2c3027,
-    0 25px 50px -30px #000a;
-}
-
-/* A single tiled grain ties the paper cutouts to the card. */
-.paper-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' opacity='.6' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
-  opacity: 0.23;
-  mix-blend-mode: multiply;
+  color: var(--text);
 }
 .paper-card :is(button, a):focus-visible {
-  outline-color: #30253a;
+  outline-color: var(--text);
   outline-offset: 2px;
 }
-.curiosity-card {
-  padding: clamp(18px, 2vw, 30px) clamp(18px, 2.25vw, 32px) 16px;
-  background-color: #d9c7f6;
-  transform: rotate(2deg);
-}
-.curiosity-card[data-scene="build"] {
-  background-color: #b7e2e4;
-  transform: rotate(-1.6deg);
-}
-.curiosity-card[data-scene="play"] {
-  background-color: #fac9bc;
-  transform: rotate(1deg);
-}
-.artwork-label,
-.artwork-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.artwork-label {
-  font: 600 11px var(--mono);
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-.artwork-label span:first-child {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.artwork-label span:first-child::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  background: currentColor;
-  border-radius: 50%;
+.curiosity-artwork {
+  position: relative;
+  margin: 0;
+  width: 100%;
 }
 .paper-scene {
   width: 100%;
-  aspect-ratio: 440 / 272;
+  aspect-ratio: 440 / 345;
   position: relative;
-  pointer-events: none;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
-}
-.curiosity-card .paper-scene {
-  margin: 16px auto;
 }
 .scene-about {
   aspect-ratio: 440 / 202;
@@ -77,19 +26,34 @@
   aspect-ratio: 440 / 142;
   margin-bottom: 24px;
 }
-.flight-path {
+.flight-path,
+.sun-walk {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+}
+.flight-path {
   fill: none;
-  stroke: #30253a;
+  stroke: var(--text);
   stroke-width: 1.6;
   stroke-linecap: round;
+}
+.scene-contact .flight-path {
   stroke-dasharray: 2 7;
-  opacity: 0.55;
 }
 .scene-build .flight-path,
 .scene-play .flight-path {
   opacity: 0;
+}
+.sun-walk {
+  transform-origin: 48% 39%;
+  transform: scale(1);
+}
+:not(.scene-grow) > .sun-walk {
+  transform: rotate(-15deg) scale(0);
+  transition-delay: 0s;
+  transition-duration: 0.33s;
 }
 .paper-piece {
   position: absolute;
@@ -104,84 +68,12 @@
   height: 100%;
   overflow: visible;
 }
-.scene-contact .piece-flower {
-  z-index: 1;
-}
-.scene-caption {
-  font-size: clamp(21px, 2vw, 28px);
-  line-height: 1.25;
-  letter-spacing: -0.04em;
-}
-.scene-caption strong {
-  font-weight: 750;
-}
-.artwork-bottom {
-  padding-top: 12px;
-  margin-top: 20px;
-  border-top: 1px solid #30253a40;
-}
-.scene-switch {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  position: relative;
-  width: min(76%, 234px);
-}
-.scene-switch::before {
-  content: "";
-  position: absolute;
-  inset: 4px auto 4px 0;
-  width: calc(100% / 3);
-  background-color: #30253a;
-  border-radius: 24px;
-  transform: translateX(calc(var(--selected) * 100%));
-}
-.scene-switch button {
-  border-radius: 24px;
-  position: relative;
-  padding: 0 4px;
-  min-height: 44px;
-  background: transparent;
-  font-weight: 700;
-  font-size: 13px;
-}
-.scene-switch button[aria-pressed="true"] {
-  color: #fff;
-}
-.scene-switch button[aria-pressed="false"]:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.scene-next {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  background: transparent;
-}
-.scene-next svg {
-  width: 21px;
-  height: 21px;
-}
-.scene-next:hover {
-  background-color: #fff6;
-}
-@media (max-width: 420px) {
-  .artwork-label {
-    font-size: 10px;
-  }
-  .scene-switch button {
-    font-size: 12px;
-  }
-  .scene-caption {
-    font-size: clamp(18px, 5.7vw, 23px);
-  }
-}
+.scene-contact .piece-flower,
 .scene-play .piece-sun {
   z-index: 1;
 }
-.tile-window {
+.tile-window,
+.sun-eyes {
   transform-origin: center;
 }
 .scene-build .tile-window {
@@ -189,4 +81,101 @@
 }
 .scene-play .tile-window {
   transform: scaleX(0.76);
+}
+.artwork-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.scene-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  width: min(72%, 240px);
+  border-radius: 30px;
+  background: #fffdf7;
+  border: 1.5px solid var(--text);
+}
+.scene-switch::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(100% / 3 - 6px);
+  background: var(--text);
+  border-radius: 24px;
+  transform: translateX(calc(var(--selected) * (100% + 6px)));
+}
+.scene-switch button {
+  border-radius: 24px;
+  position: relative;
+  padding: 0 4px;
+  min-height: 44px;
+  background: transparent;
+  font-weight: 750;
+  font-size: 14px;
+}
+.scene-switch button[aria-pressed="true"] {
+  color: #fff;
+}
+.scene-switch button[aria-pressed="false"]:hover {
+  color: var(--accent);
+}
+.scene-next {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  background: transparent;
+}
+.scene-next svg {
+  width: 21px;
+  height: 21px;
+}
+.scene-next:hover {
+  background: var(--yellow);
+}
+.curiosity-artwork figcaption {
+  font: 700 24px var(--hand);
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  transform: rotate(9deg);
+}
+.curiosity-artwork figcaption svg {
+  display: block;
+  width: 50px;
+  margin: 2px 0 0 -18px;
+}
+@container (width < 485px) {
+  .curiosity-artwork figcaption {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wave-hand {
+    transform-origin: 83px 136px;
+  }
+  .curiosity-artwork:hover .scene-grow .wave-hand {
+    animation: wave 0.5s ease-in-out 2;
+  }
+  .curiosity-artwork:hover .scene-grow .sun-eyes {
+    animation: blink 0.25s ease 0.25s;
+  }
+}
+@keyframes wave {
+  25% {
+    transform: rotate(9deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+@keyframes blink {
+  50% {
+    transform: scaleY(0.08);
+  }
 }

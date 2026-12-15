@@ -17,7 +17,7 @@
   .paper-piece:not(.piece-train) {
     view-transition-name: var(--piece-name);
   }
-  .hero-copy > .eyebrow,
+  .hero-intro,
   .about-intro .eyebrow,
   .contact-page-copy > .eyebrow {
     view-transition-name: label;
@@ -43,9 +43,6 @@
   }
   main:has(> section:first-child[data-offscreen])
     .page-cta:not([data-offscreen]) {
-    .eyebrow {
-      view-transition-name: label;
-    }
     h2 {
       view-transition-name: headline;
     }
@@ -62,7 +59,7 @@
   .paper-copy {
     view-transition-name: card-copy;
   }
-  .artwork-label,
+  .curiosity-artwork figcaption,
   .identity-monogram {
     view-transition-name: signature;
   }
@@ -152,20 +149,31 @@
     object-fit: fill;
     animation-timing-function: var(--glide);
   }
-  .curiosity-card {
-    transition:
-      transform 650ms var(--glide),
-      background-color 560ms ease;
+  .message[open] {
+    animation: open-note 350ms var(--settle);
+  }
+  .hero h1 em svg {
+    animation: draw-line 530ms var(--settle) 220ms both;
+  }
+  .hero-intro svg {
+    transform-origin: 0 100%;
+    animation: rays 540ms var(--settle) both;
+  }
+  .nav-marker {
+    animation: draw-line 300ms var(--settle);
   }
   .paper-piece,
   .tile-window {
     transition: transform 680ms var(--glide);
   }
   @starting-style {
-    :root:not(:active-view-transition)
-      .curiosity-card
-      .paper-piece:not(.piece-train) {
-      transform: translate(170%, 86%) rotate(-28deg) scale(0.22);
+    :root:not(:active-view-transition) .scene-grow {
+      .sun-walk {
+        transform: rotate(-12deg) scale(0);
+      }
+      .paper-piece:not(.piece-train, .piece-arch) {
+        transform: translate(162%, 84%) rotate(-28deg) scale(0.22);
+      }
     }
   }
   .piece-flower,
@@ -181,8 +189,13 @@
   .flight-path {
     transition: opacity 380ms;
   }
-  .scene-caption {
-    animation: copy-in 440ms var(--settle) both;
+  .sun-walk {
+    transition: transform 0.5s var(--glide) 0.18s;
+  }
+  .button .arrow,
+  .header-contact .arrow {
+    translate: var(--pull-x, 0) var(--pull-y, 0);
+    transition: translate 0.3s var(--settle);
   }
   .scene-switch::before {
     transition: transform 420ms var(--glide);
@@ -191,13 +204,11 @@
     transition: color 250ms 80ms;
   }
   .scene-next svg,
-  .text-link .arrow,
-  .button .arrow {
+  .text-link .arrow {
     transition: transform 350ms var(--settle);
   }
   .scene-next:hover svg,
-  .text-link:hover .arrow,
-  .button:hover .arrow {
+  .text-link:hover .arrow {
     transform: translateX(3px);
   }
 
@@ -207,15 +218,25 @@
       color 380ms,
       border-radius 520ms var(--glide);
   }
-  .demo-card h2,
-  .demo-flower,
-  .demo-card-bottom {
+  .demo-card p,
+  .demo-flower {
     transition:
       font-size 520ms var(--glide),
       transform 520ms var(--glide),
       margin 520ms var(--glide);
   }
   @supports (animation-timeline: view()) {
+    .scene-grow .flight-path {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 85%;
+    }
+    .values-band .wave-border {
+      transform-origin: bottom;
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
     .value-symbol,
     .experiment-symbol,
     .timeline-item::before {
@@ -277,5 +298,34 @@
     translate: 0 24px;
     scale: 0.94;
     rotate: 3deg;
+  }
+}
+
+@keyframes open-note {
+  from {
+    transform: translateY(22px) scale(0.94) rotate(-2deg);
+  }
+}
+@keyframes draw-line {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes rays {
+  from {
+    transform: scale(0.2) rotate(30deg);
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 -10%;
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0.5);
   }
 }

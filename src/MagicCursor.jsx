@@ -40,7 +40,7 @@ export default function MagicCursor() {
     let visible = false;
     let particles = [];
     const pointer = { x: 0, y: 0, hx: 0, hy: 0 };
-    const colours = ["#e8ed71", "#cab4f6", "#a8dcd0"];
+    const colours = ["#ff7041", "#304fdf", "#41ab75"];
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(window.innerWidth * dpr);

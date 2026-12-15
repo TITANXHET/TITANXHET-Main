@@ -7,393 +7,36 @@ import {
   strengths,
   certificates,
 } from "./content.js";
+import MessageDialog from "./MessageDialog.jsx";
 import MagicCursor from "./MagicCursor.jsx";
 import { CuriosityArtwork, PaperScene } from "./PaperScene.jsx";
+import { Arrow, Spark, GithubIcon, ExternalLink } from "./Icons.jsx";
+import { Projects, Playground } from "./Projects.jsx";
+
 const { github, email } = profile;
-const palettes = [
-  { name: "Sunshine", color: "#e8ed71", ink: "#1b2118" },
-  { name: "Lilac", color: "#cab4f6", ink: "#231a32" },
-  { name: "Sky", color: "#9ed9ee", ink: "#152b32" },
-];
-
-function Arrow({ diagonal = false, className = "" }) {
-  return (
-    <svg
-      className={`arrow ${className}`}
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d={diagonal ? "M6 18 18 6M6 6h12v12" : "M4 12h15m-6-6 6 6-6 6"}
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-function Spark() {
-  return (
-    <svg className="spark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <path
-        d="M50 9v82M9 50h82M21 21l58 58M21 79l58-58"
-        stroke="currentColor"
-        strokeWidth="12"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-function GithubIcon() {
-  return (
-    <svg
-      className="icon"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
-    </svg>
-  );
-}
-function ExternalLink({ href, children, className = "" }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-    >
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  );
-}
-
-function Playground() {
-  const [selected, setSelected] = useState(0);
-  const [compact, setCompact] = useState(false);
-  const [liked, setLiked] = useState(false);
-  const palette = palettes[selected];
-  return (
-    <div
-      className="playground"
-      id="playground"
-      tabIndex="-1"
-      aria-label="Interactive interface playground"
-    >
-      <div className="window-bar">
-        <span className="window-dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>little ideas / big curiosity</span>
-        <span className="window-plus" aria-hidden="true">
-          +
-        </span>
-      </div>
-      <div
-        className="playground-canvas"
-        style={{ "--demo-accent": palette.color, "--demo-ink": palette.ink }}
-      >
-        <div className={`demo-card ${compact ? "compact" : ""}`}>
-          <div className="demo-card-top">
-            <span className="demo-label">A WORK IN PROGRESS</span>
-            <button
-              className={`heart ${liked ? "liked" : ""}`}
-              type="button"
-              aria-label={liked ? "Remove heart" : "Add a heart"}
-              aria-pressed={liked}
-              onClick={() => setLiked(!liked)}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m12 20-8-8C-1 6 7 0 12 6c5-6 13 0 8 6Z" />
-              </svg>
-            </button>
-          </div>
-          <div className="demo-flower" aria-hidden="true">
-            <Spark />
-          </div>
-          <h2>
-            Make something
-            <br />
-            <span>worth clicking.</span>
-          </h2>
-          <p>
-            A small idea. A little code.
-            <br />
-            Something you can try.
-          </p>
-          <div className="demo-card-bottom">
-            <span>Made with curiosity</span>
-            <span className="demo-arrow">
-              <Arrow diagonal />
-            </span>
-          </div>
-        </div>
-        <div className="playground-controls">
-          <fieldset>
-            <legend>Pick a colour</legend>
-            <div className="swatches">
-              {palettes.map((item, index) => (
-                <button
-                  key={item.name}
-                  type="button"
-                  aria-label={item.name}
-                  aria-pressed={selected === index}
-                  style={{ "--swatch": item.color }}
-                  onClick={() => setSelected(index)}
-                >
-                  <span aria-hidden="true">
-                    {selected === index ? "✓" : ""}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <button
-            className="layout-toggle"
-            type="button"
-            aria-pressed={compact}
-            onClick={() => setCompact(!compact)}
-          >
-            <span
-              className={`toggle-track ${compact ? "on" : ""}`}
-              aria-hidden="true"
-            >
-              <span />
-            </span>
-            Compact
-          </button>
-        </div>
-        <span className="sr-only" role="status">
-          {palette.name} palette. {compact ? "Compact" : "Full"} layout.{" "}
-          {liked ? "Heart added." : ""}
-        </span>
-      </div>
-      <div className="playground-caption">
-        <span className="tiny-star" aria-hidden="true">
-          ✦
-        </span>{" "}
-        Go on, try the controls. This one is interactive.
-      </div>
-    </div>
-  );
-}
-
-function PortfolioPreview() {
-  return (
-    <div className="portfolio-preview" aria-hidden="true">
-      <div className="preview-nav">
-        <b>hp.</b>
-        <span>WORK &nbsp; ABOUT &nbsp; CONTACT</span>
-      </div>
-      <div className="preview-layout">
-        <div>
-          <small>HELLO, I'M HET</small>
-          <strong>
-            Learning.
-            <br />
-            Making.
-            <br />
-            <em>Repeating.</em>
-          </strong>
-          <span className="preview-button">Explore my work ↗</span>
-        </div>
-        <div className="preview-art">
-          <span>
-            <Spark />
-          </span>
-          <small>IDEA → INTERFACE</small>
-        </div>
-      </div>
-      <div className="preview-bottom">
-        PERSONAL PORTFOLIO<span>2026 EDITION</span>
-      </div>
-    </div>
-  );
-}
-
-function Projects() {
-  return (
-    <section
-      className="work-section section wrap"
-      id="projects"
-      aria-labelledby="work-heading"
-    >
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">03 / THE TECHNOLOGY SIDE</p>
-          <h2 id="work-heading">
-            Still making <span className="muted">things.</span>
-          </h2>
-        </div>
-        <p>
-          Projects and experiments.
-          <br /> A little more learned with each one.
-        </p>
-      </div>
-      <div className="project-grid">
-        <article className="project-card">
-          <a
-            href="#portfolio-details"
-            className="project-visual portfolio-visual"
-          >
-            <span className="sr-only">Read about the personal portfolio</span>
-            <PortfolioPreview />
-            <span className="visual-badge">YOU’RE HERE</span>
-          </a>
-          <div className="project-body">
-            <div className="project-category">
-              <span>01 / WEB DEVELOPMENT</span>
-              <span>2026</span>
-            </div>
-            <h3>Personal portfolio</h3>
-            <p>
-              A home for my ECE journey and technology interests. Built with
-              React, with accessible navigation and a responsive layout.
-            </p>
-            <ul className="tags" aria-label="Technologies">
-              <li>React</li>
-              <li>CSS</li>
-              <li>Vite</li>
-            </ul>
-            <details id="portfolio-details">
-              <summary>
-                Inside the project <span aria-hidden="true">+</span>
-              </summary>
-              <div className="project-details">
-                <p>
-                  <strong>The goal</strong>Make it easy to discover my work and
-                  get in touch.
-                </p>
-                <p>
-                  <strong>The approach</strong>Reusable React components, a
-                  layout that adapts to small screens, and content rendered into
-                  HTML at build time.
-                </p>
-                <p>
-                  <strong>The result</strong>A working portfolio with dedicated
-                  About and Contact pages, project summaries, and an interactive
-                  interface playground.
-                </p>
-              </div>
-            </details>
-            <div className="project-links">
-              <a href="#home">
-                View this site <Arrow diagonal />
-              </a>
-              <ExternalLink href={`${github}/TITANXHET-Main`}>
-                View code <GithubIcon />
-              </ExternalLink>
-            </div>
-          </div>
-        </article>
-        <article className="project-card">
-          <a href="#yeti-details" className="project-visual yeti-visual">
-            <span className="sr-only">Read about the Yeti login interface</span>
-            <div className="yeti-form-preview" aria-hidden="true">
-              <img
-                src="/yeti.svg"
-                width="200"
-                height="200"
-                alt="Yeti character from the login interface project"
-                loading="lazy"
-              />
-              <div className="yeti-fake-input">
-                <span>Email</span>
-                <i />
-              </div>
-              <div className="yeti-fake-input">
-                <span>Password</span>
-                <i>••••••••</i>
-              </div>
-              <span className="yeti-fake-button">Log in</span>
-            </div>
-            <span className="visual-badge">UI PRACTICE</span>
-          </a>
-          <div className="project-body">
-            <div className="project-category">
-              <span>02 / INTERACTION STUDY</span>
-              <span>2024</span>
-            </div>
-            <h3>Yeti login interface</h3>
-            <p>
-              The Yeti follows your typing, covers its eyes when you enter a
-              password, and peeks when you choose Show.
-            </p>
-            <ul className="tags" aria-label="Technologies">
-              <li>JavaScript</li>
-              <li>SVG</li>
-              <li>CSS animation</li>
-            </ul>
-            <details id="yeti-details">
-              <summary>
-                Inside the project <span aria-hidden="true">+</span>
-              </summary>
-              <div className="project-details">
-                <p>
-                  <strong>The focus</strong>Exploring how animation can respond
-                  to form interactions.
-                </p>
-                <p>
-                  <strong>The interaction</strong>Input and focus events drive
-                  the character’s face and arms. Try the sample details to see
-                  the whole interaction.
-                </p>
-                <p>
-                  <strong>The scope</strong>A browser-based demo using Darin
-                  Senneff’s Yeti illustration. The sample fields clear when you
-                  finish.
-                </p>
-              </div>
-            </details>
-            <div className="project-links">
-              <ExternalLink href="https://yeti-login-page-titanxhet.vercel.app/">
-                Try the live demo <Arrow diagonal />
-              </ExternalLink>
-              <ExternalLink href={`${github}/yeti-login-page-TITANXHET`}>
-                View code <GithubIcon />
-              </ExternalLink>
-            </div>
-          </div>
-        </article>
-      </div>
-      <article className="experiment-row">
-        <span className="experiment-symbol" aria-hidden="true">
-          <Spark />
-        </span>
-        <div>
-          <p className="eyebrow">03 / INTERACTIVE DEMO</p>
-          <h3>One component. A few possibilities.</h3>
-          <p>
-            Try the interface playground: change its colour, switch the layout,
-            and add a heart. A small React experiment, right in this portfolio.
-          </p>
-        </div>
-        <a href="#playground" className="text-link">
-          Try the playground <Arrow diagonal />
-        </a>
-      </article>
-    </section>
-  );
-}
 
 function Brand() {
   return (
-    <a href="/" className="brand" aria-label="hp. Het Patel, home">
-      <span className="brand-mark">
-        hp<span>.</span>
-      </span>
-      <span className="brand-name">het patel</span>
+    <a href="/" className="brand" aria-label="Het Patel, home">
+      <img src="/favicon.svg" width="42" height="42" alt="" />
+      <span className="brand-name">Het Patel</span>
     </a>
   );
 }
 
-function Header({ page }) {
+function Header({ page, writeMessage }) {
+  const [inProjects, setInProjects] = useState(false);
+  useEffect(() => {
+    const projects = document.querySelector("#projects");
+    if (!projects || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInProjects(entry.isIntersecting),
+      { rootMargin: "-90px 0px -100px 0px" },
+    );
+    observer.observe(projects);
+    return () => observer.disconnect();
+  }, []);
+  const active = inProjects ? "projects" : page;
   return (
     <header className="site-header">
       <div className="header-inner wrap">
@@ -402,22 +45,30 @@ function Header({ page }) {
           {[
             ["home", "/", "Home"],
             ["about", "/about", "About"],
+            ["projects", "/#projects", "Projects"],
             ["contact", "/contact", "Contact"],
           ].map(([key, path, label]) => (
             <a
               href={path}
               key={key}
-              aria-current={page === key ? "page" : undefined}
+              aria-current={
+                active === key ? (inProjects ? "location" : "page") : undefined
+              }
             >
               {label}
-              {page === key && (
+              {active === key && (
                 <span className="nav-marker" aria-hidden="true" />
               )}
             </a>
           ))}
         </nav>
-        <a className="header-contact" href="/contact">
-          Let’s connect <Arrow diagonal />
+        <a
+          className="header-contact"
+          href="/contact"
+          aria-haspopup="dialog"
+          onClick={writeMessage}
+        >
+          Let’s talk <Arrow diagonal />
         </a>
       </div>
     </header>
@@ -426,12 +77,12 @@ function Header({ page }) {
 
 function PageCTA({
   title = "Let’s start a conversation.",
-  description = "About education, an opportunity, or an interesting idea.",
+  description = "Tell me about your classroom, a project, or an opportunity.",
 }) {
   return (
     <section className="page-cta wrap">
       <div>
-        <p className="eyebrow">THERE’S ALWAYS MORE TO LEARN</p>
+        <Spark />
         <h2>{title}</h2>
         <p>{description}</p>
       </div>
@@ -445,119 +96,149 @@ function PageCTA({
 function HomePage() {
   return (
     <>
-      <section
-        className="hero ece-hero wrap"
-        id="home"
-        aria-labelledby="hero-heading"
-      >
+      <section className="hero wrap" id="home" aria-labelledby="hero-heading">
         <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="status-dot" /> ECE STUDENT · HAMILTON, ONTARIO
-          </p>
           <p className="hero-intro">
-            Hey, I’m Het{" "}
-            <span className="wave" aria-label="waving hand">
-              ✋
-            </span>
+            Hey, I’m Het!
+            <svg
+              viewBox="0 0 35 32"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="4"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 15 7 3m6 17L26 7m-8 21 14-3" />
+            </svg>
           </p>
           <h1 id="hero-heading">
             A caring heart.
             <br />
-            <span>A curious mind.</span>
+            <span>
+              A curious{" "}
+              <em>
+                mind.
+                <svg
+                  viewBox="0 0 200 16"
+                  preserveAspectRatio="none"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M2 13C34 2 162-6 198 11Q203 16 190 14C132 7 58 9 7 16Q-1 16 2 13Z" />
+                </svg>
+              </em>
+            </span>
           </h1>
           <p className="hero-description">
-            I’m an Early Childhood Education student at Mohawk College. I care
-            about helping children feel supported, included, and excited to
-            learn.
-          </p>
-          <p className="hero-secondary">
-            And I’m still a tech enthusiast. There’s always another idea to
-            explore.
+            I’m an Early Childhood Education student at Mohawk College with a
+            love for technology, creative coding, and learning through play.
           </p>
           <div className="hero-actions">
             <a href="/about" className="button button-primary">
               <span>Get to know me</span> <Arrow />
             </a>
             <a href="#projects" className="text-link">
-              My tech projects <Arrow diagonal />
+              View projects <Arrow diagonal />
             </a>
           </div>
-          <div className="hero-note">
-            <span className="note-line" />
-            <span>Care, creativity, and a little curiosity.</span>
-          </div>
-        </div>
-        <CuriosityArtwork />
-        <div className="hero-footer">
-          <span>EARLY CHILDHOOD EDUCATION + TECHNOLOGY</span>
-          <a href="#approach">
-            KEEP EXPLORING <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-      </section>
-      <section
-        className="section wrap approach-section"
-        id="approach"
-        aria-labelledby="approach-heading"
-      >
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">01 / WHAT MATTERS TO ME</p>
-            <h2 id="approach-heading">
-              Small moments.
-              <br />
-              <span className="muted">Meaningful connections.</span>
-            </h2>
-          </div>
-          <p>
-            Patient. Attentive. Always learning.
-            <br /> The qualities I bring to my work.
+          <p className="hero-location">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
+              <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.6" />
+            </svg>
+            Hamilton, Ontario, Canada
           </p>
         </div>
-        <div className="values-grid">
-          {[
-            [
-              "01",
-              "Care that listens.",
-              "I value patience, warmth, and taking time to understand each child. Strong relationships start with feeling heard.",
-              "heart",
-            ],
-            [
-              "02",
-              "Room to explore.",
-              "I’m learning to create engaging, inclusive environments that support children’s social, emotional, and cognitive development.",
-              "spark",
-            ],
-            [
-              "03",
-              "Learning together.",
-              "Communication, teamwork, and encouragement matter to me. I enjoy helping others build confidence while continuing to learn myself.",
-              "growth",
-            ],
-          ].map(([number, title, text, icon]) => (
-            <article className={`value-card value-${icon}`} key={number}>
-              <div className="value-card-top">
-                <span className="eyebrow">{number}</span>
-                <span className="value-symbol" aria-hidden="true">
-                  {icon === "heart" ? "♡" : icon === "growth" ? "↗" : <Spark />}
-                </span>
-              </div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-        <a href="/about" className="text-link section-link">
-          My education & experience <Arrow />
-        </a>
+        <CuriosityArtwork />
       </section>
+      <div className="values-band">
+        <svg
+          className="wave-border"
+          viewBox="0 0 1440 54"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            fill="currentColor"
+            d="M0 28C120 78 239-12 401 11S658 64 820 25 1075 56 1220 28 1390 4 1440 21V54H0Z"
+          />
+        </svg>
+        <section
+          className="section wrap approach-section"
+          id="approach"
+          aria-labelledby="approach-heading"
+        >
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">What matters to me</p>
+              <h2 id="approach-heading">
+                Small moments. <span className="muted">Big connections.</span>
+              </h2>
+            </div>
+          </div>
+          <div className="values-grid">
+            {[
+              [
+                "01",
+                "Care that listens.",
+                "I value patience, warmth, and taking time to understand each child. Strong relationships start with feeling heard.",
+                "heart",
+              ],
+              [
+                "02",
+                "Room to explore.",
+                "I’m learning to create engaging, inclusive environments that support children’s social, emotional, and cognitive development.",
+                "spark",
+              ],
+              [
+                "03",
+                "Learning together.",
+                "Communication, teamwork, and encouragement matter to me. I enjoy helping others build confidence while continuing to learn myself.",
+                "growth",
+              ],
+            ].map(([number, title, text, icon]) => (
+              <article className={`value-card value-${icon}`} key={number}>
+                <div className="value-card-top">
+                  <span className="eyebrow">{number}</span>
+                  <span className="value-symbol" aria-hidden="true">
+                    {icon === "heart" ? (
+                      <svg viewBox="0 0 40 40" width="38" fill="currentColor">
+                        <path d="M20 35C-15 13 10-5 20 10 30-5 55 13 20 35Z" />
+                      </svg>
+                    ) : icon === "growth" ? (
+                      <svg viewBox="0 0 40 40" width="38" fill="currentColor">
+                        <path d="M19 37v-9Q3 28 3 12q15 0 16 13Q19 4 37 4q0 17-15 17v16Z" />
+                      </svg>
+                    ) : (
+                      <Spark />
+                    )}
+                  </span>
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+          <a href="/about" className="text-link section-link">
+            My education & experience <Arrow />
+          </a>
+        </section>
+      </div>
       <section
         className="technology-section section"
         aria-labelledby="technology-heading"
       >
         <div className="wrap technology-grid">
           <div className="technology-copy">
-            <p className="eyebrow">02 / ANOTHER SIDE OF ME</p>
+            <p className="eyebrow">The technology side</p>
             <h2 id="technology-heading">
               Care meets
               <br />
@@ -726,7 +407,7 @@ function AboutPage() {
             <ul className="skill-list">
               {strengths.map((skill) => (
                 <li key={skill}>
-                  <span aria-hidden="true">↗</span>
+                  <Arrow diagonal />
                   {skill}
                 </li>
               ))}
@@ -746,12 +427,12 @@ function AboutPage() {
           </div>
         </div>
       </section>
-      <PageCTA title="A connection starts with hello." />
+      <PageCTA title="Have a question for me?" />
     </>
   );
 }
 
-function ContactPage() {
+function ContactPage({ writeMessage }) {
   const [copyStatus, setCopyStatus] = useState("");
   const copyTimer = useRef(null);
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);
@@ -780,9 +461,11 @@ function ContactPage() {
         </p>
         <a
           href={`mailto:${email}?subject=Hello%20Het`}
+          onClick={writeMessage}
+          aria-haspopup="dialog"
           className="button button-primary"
         >
-          <span>Send me an email</span> <Arrow />
+          <span>Write a message</span> <Arrow />
         </a>
         <div className="contact-location">
           <span className="status-dot" />
@@ -793,11 +476,7 @@ function ContactPage() {
         <PaperScene scene="contact" />
         <div className="paper-copy">
           <p className="eyebrow">LET’S CONNECT</p>
-          <h2>
-            A simple hello
-            <br />
-            is a great start.
-          </h2>
+          <h2>Find me here.</h2>
           <div className="contact-method">
             <span className="eyebrow">EMAIL</span>
             <div className="email-row">
@@ -862,7 +541,58 @@ function NotFoundPage() {
   );
 }
 
+// Only the arrow follows the pointer. The hit target stays in place.
+function useButtonMotion() {
+  useEffect(() => {
+    const motion = window.matchMedia(
+      "(prefers-reduced-motion: no-preference) and (pointer:fine)",
+    );
+    const links = document.querySelectorAll(".button, .header-contact");
+    function follow(event) {
+      if (!motion.matches || event.pointerType !== "mouse") return;
+      const link = event.currentTarget;
+      const bounds = link.getBoundingClientRect();
+      link.style.setProperty(
+        "--pull-x",
+        `${8 * ((event.clientX - bounds.left) / bounds.width - 0.5)}px`,
+      );
+      link.style.setProperty(
+        "--pull-y",
+        `${8 * ((event.clientY - bounds.top) / bounds.height - 0.5)}px`,
+      );
+    }
+    function reset(event) {
+      event.currentTarget.style.removeProperty("--pull-x");
+      event.currentTarget.style.removeProperty("--pull-y");
+    }
+    links.forEach((link) => {
+      link.addEventListener("pointermove", follow);
+      link.addEventListener("pointerleave", reset);
+    });
+    return () =>
+      links.forEach((link) => {
+        link.removeEventListener("pointermove", follow);
+        link.removeEventListener("pointerleave", reset);
+      });
+  }, []);
+}
+
 function App({ page = "home" }) {
+  useButtonMotion();
+  const dialog = useRef(null);
+  function writeMessage(event) {
+    if (
+      !dialog.current?.showModal ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    dialog.current.showModal();
+  }
+
   useEffect(() => {
     // A visitor can follow the sticky navigation from anywhere on a long page.
     // Only match the visible intro or closing invitation to the next page.
@@ -897,27 +627,30 @@ function App({ page = "home" }) {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header page={page} />
+      <Header page={page} writeMessage={writeMessage} />
       <main id="main" tabIndex="-1">
         {page === "home" ? (
           <HomePage />
         ) : page === "about" ? (
           <AboutPage />
         ) : page === "contact" ? (
-          <ContactPage />
+          <ContactPage writeMessage={writeMessage} />
         ) : (
           <NotFoundPage />
         )}
       </main>
       <footer className="site-footer wrap">
         <Brand />
-        <p>© 2026 Het Patel. Care & curiosity.</p>
+        <p>© 2026 Het Patel</p>
         <nav className="footer-links" aria-label="Footer navigation">
           <a href="/about">About</a>
+          <a href="/#projects">Projects</a>
           <a href="/contact">Contact</a>
+          <a href="#main">Back to top ↑</a>
         </nav>
         <MagicCursor />
       </footer>
+      <MessageDialog dialogRef={dialog} />
     </>
   );
 }
