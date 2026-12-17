@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { profile } from "./content.js";
 import { Arrow, Spark, GithubIcon, ExternalLink } from "./Icons.jsx";
-import { Sun } from "./Sun.jsx";
+
 import "./projects.css";
 
 const palettes = [
@@ -24,9 +24,9 @@ export function Playground() {
   return (
     <section
       className="playground"
-      id="playground"
+      id="interface-lab"
       tabIndex="-1"
-      aria-labelledby="playground-heading"
+      aria-labelledby="interface-heading"
     >
       <div className="window-bar">
         <span className="window-dots" aria-hidden="true">
@@ -34,7 +34,7 @@ export function Playground() {
           <i />
           <i />
         </span>
-        <h3 id="playground-heading">Interface playground</h3>
+        <h3 id="interface-heading">Interface playground</h3>
         <button type="button" onClick={reset}>
           Reset
         </button>
@@ -121,15 +121,22 @@ function PortfolioPreview() {
       </div>
       <div className="preview-layout">
         <div>
-          <small>Hey, I’m Het!</small>
+          <small>Hamilton, ON</small>
           <strong>
-            A caring heart.
+            Hey, I’m
             <br />
-            <em>A curious mind.</em>
+            <em>Het Patel.</em>
           </strong>
-          <span>Get to know me</span>
+          <span>View projects</span>
         </div>
-        <Sun />
+        <img
+          className="preview-bot"
+          loading="lazy"
+          src="/orbit/hello-sm.webp"
+          alt=""
+          width="600"
+          height="600"
+        />
       </div>
     </div>
   );
@@ -225,7 +232,7 @@ function ProjectCard({
             </ExternalLink>
           ) : (
             <a href="#home">
-              View this site <Arrow diagonal />
+              Back to top <Arrow diagonal />
             </a>
           )}
           <ExternalLink href={`${profile.github}/${repo}`}>
@@ -249,12 +256,14 @@ export function Projects() {
     >
       <div className="section-heading">
         <div>
-          <p className="eyebrow">From my desk</p>
+          <p className="eyebrow">01 / Web development</p>
           <h2 id="work-heading">
-            Selected <span className="muted">projects.</span>
+            Selected <span className="accent">projects.</span>
           </h2>
         </div>
-        <p>Open a project to see how I built it.</p>
+        <ExternalLink href={profile.github} className="text-link">
+          <GithubIcon /> More on GitHub <Arrow diagonal />
+        </ExternalLink>
       </div>
       <div className="project-grid">
         <ProjectCard
@@ -262,13 +271,13 @@ export function Projects() {
           title="Personal portfolio"
           category="Web development"
           year="2026"
-          description="A home for my ECE journey and technology interests. I built it with React and gave it a cast of illustrated characters."
+          description="A space-themed portfolio with an interactive robot, animated illustrations and a sky you can draw on."
           tags={["React", "CSS", "Vite"]}
           details={[
             ["The goal", "Help visitors explore my work and get in touch."],
             [
               "The approach",
-              "I reuse the same illustrations across pages so the pieces can move between scenes. The pages render to HTML at build time.",
+              "I used React for interactions, CSS for motion and Canvas for the constellation sketchpad. Each page renders to HTML at build time.",
             ],
             [
               "The result",
@@ -306,18 +315,6 @@ export function Projects() {
           <YetiPreview />
         </ProjectCard>
       </div>
-      <article className="experiment-row">
-        <span className="experiment-symbol">
-          <Spark />
-        </span>
-        <div>
-          <h3>Make the card your own.</h3>
-          <p>Pick a colour, switch the layout or add a heart.</p>
-        </div>
-        <a href="#playground" className="text-link">
-          Try the playground <Arrow diagonal />
-        </a>
-      </article>
     </section>
   );
 }

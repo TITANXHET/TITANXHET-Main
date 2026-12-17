@@ -17,7 +17,7 @@
   .paper-piece:not(.piece-train) {
     view-transition-name: var(--piece-name);
   }
-  .hero-intro,
+  .local-time,
   .about-intro .eyebrow,
   .contact-page-copy > .eyebrow {
     view-transition-name: label;
@@ -29,16 +29,18 @@
   .page-lead {
     view-transition-name: introduction;
   }
-  :is(.hero-actions, .about-intro, .contact-page-copy) .button {
+  :is(.hero-actions, .about-intro, .contact-page-copy) .button-primary {
     view-transition-name: primary-action;
   }
-  :is(.hero-actions, .about-intro, .contact-page-copy) .button > span {
+  :is(.hero-actions, .about-intro, .contact-page-copy) .button-primary > span {
     view-transition-name: action-label;
   }
-  :is(.hero-actions, .about-intro, .contact-page-copy) .button .arrow {
+  :is(.hero-actions, .about-intro, .contact-page-copy) .button-primary .arrow {
     view-transition-name: action-arrow;
   }
-  main > section:first-child[data-offscreen] * {
+  main > section:first-child[data-offscreen] *,
+  .paper-card[data-offscreen],
+  .paper-card[data-offscreen] * {
     view-transition-name: none !important;
   }
   main:has(> section:first-child[data-offscreen])
@@ -152,13 +154,6 @@
   .message[open] {
     animation: open-note 350ms var(--settle);
   }
-  .hero h1 em svg {
-    animation: draw-line 530ms var(--settle) 220ms both;
-  }
-  .hero-intro svg {
-    transform-origin: 0 100%;
-    animation: rays 540ms var(--settle) both;
-  }
   .nav-marker {
     animation: draw-line 300ms var(--settle);
   }
@@ -231,24 +226,16 @@
       animation-timeline: view();
       animation-range: exit 0% exit 85%;
     }
-    .values-band .wave-border {
-      transform-origin: bottom;
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 42%;
-    }
-    .value-symbol,
-    .experiment-symbol,
     .timeline-item::before {
       animation: unfold linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 25%;
     }
-    .project-visual > div,
+    .project-grid,
     .playground {
       animation: settle-card linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 85%;
+      animation-range: entry 0% cover 27%;
     }
   }
   .heart.liked svg {
@@ -297,7 +284,7 @@
   from {
     translate: 0 24px;
     scale: 0.94;
-    rotate: 3deg;
+    rotate: 1.5deg;
   }
 }
 
@@ -314,18 +301,120 @@
     clip-path: inset(0 0 0 0);
   }
 }
-@keyframes rays {
-  from {
-    transform: scale(0.2) rotate(30deg);
-  }
-}
 @keyframes drift {
   to {
     translate: 0 -10%;
   }
 }
-@keyframes rise {
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .site-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, #ff641d, #ffab74);
+      transform-origin: 0 50%;
+      animation: reading linear both;
+      animation-timeline: scroll(root);
+    }
+    .site-header:has(+ main > .contact-page)::after {
+      display: none;
+    }
+    .section-heading,
+    .approach-text,
+    .lab-copy,
+    .resume-label,
+    .skills-grid > div,
+    .timeline-item,
+    .story-copy {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 23%;
+    }
+    .page-cta {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+    .hero:not([data-paused="true"]) .hero-art {
+      animation: depart linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+  @media (hover: hover) {
+    .identity-note,
+    .contact-panel {
+      transition: transform 0.5s var(--settle);
+    }
+    .identity-note:hover {
+      transform: perspective(950px) rotateX(-4deg) rotateY(-9deg) rotateZ(-4deg)
+        translateY(-5px);
+    }
+    .identity-note:hover .piece-flower,
+    .contact-panel:hover .piece-sun {
+      animation: nod 0.55s ease-in-out 2;
+    }
+    .contact-panel:hover .piece-brick,
+    .contact-panel:hover .piece-flower {
+      animation: send-letter 0.75s var(--settle) both;
+    }
+    .contact-panel:hover .flight-path {
+      animation: draw-line 0.75s;
+    }
+    .project-visual:hover .preview-bot {
+      animation: hop 0.75s 0.35s ease-in-out;
+    }
+    .yeti-visual:hover .yeti-fake-input i {
+      animation: focus 0.75s ease-in-out;
+    }
+    .yeti-visual:hover .yeti-fake-input + .yeti-fake-input i {
+      animation-delay: 0.75s;
+    }
+  }
+}
+@keyframes unveil {
   from {
-    transform: scaleY(0.5);
+    opacity: 0.4;
+    translate: 0 25px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes depart {
+  to {
+    translate: 1.5% -6%;
+  }
+}
+@keyframes nod {
+  50% {
+    translate: 0 -8%;
+  }
+}
+@keyframes send-letter {
+  45% {
+    translate: 6% -11%;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes focus {
+  50% {
+    box-shadow: 0 0 0 2px #59aadd;
+  }
+}
+@keyframes reading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

@@ -78,7 +78,7 @@ for (const [page, html] of Object.entries(rendered)) {
   }
   assert.match(html, /social-preview-ece\.png/);
   for (const [, asset] of html.matchAll(
-    /(?:src|href)="(\/(?:assets\/[^"#?]+|[^"#?]+\.(?:svg|png)))"/g,
+    /(?:src|href)="(\/(?:assets\/[^"#?]+|[^"#?]+\.(?:svg|png|webp)))"/g,
   ))
     assert.ok(
       (await stat(`dist${asset}`)).isFile(),
@@ -108,6 +108,33 @@ for (const label of ["Grow", "Build", "Play"]) {
     rendered.home.includes(`>${label}</button>`),
     `Missing ${label} control`,
   );
+}
+// Portraits that are swapped in after interaction aren't in the first HTML.
+for (const pose of ["hello", "code", "read"]) {
+  for (const suffix of ["", "-sm"]) {
+    const file = await readFile(`dist/orbit/${pose}${suffix}.webp`);
+    assert.equal(file.toString("ascii", 8, 12), "WEBP");
+  }
+}
+for (const file of ["dust.svg", "horizon.webp"]) {
+  assert.ok((await stat(`dist/orbit/${file}`)).size > 0);
+}
+assert.match(
+  rendered.home,
+  /srcSet="\/orbit\/hello-sm\.webp 600w, \/orbit\/hello\.webp 1000w"/i,
+);
+assert.match(rendered.home, /aria-label="Previous scene"/);
+assert.match(rendered.home, /aria-label="Next scene"/);
+assert.match(rendered.home, /aria-label="Pause animations"/);
+assert.match(rendered.home, /aria-label="Draw stars"/);
+assert.match(rendered.home, /aria-label="Undo last star"/);
+assert.match(rendered.home, /Save PNG/);
+for (const [page, html] of Object.entries(rendered)) {
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, new Set(ids).size, `${page}: duplicate id`);
+  assert.match(html, /aria-controls="navigation"/);
+  assert.match(html, /id="navigation"/);
+  assert.match(html, /aria-label="Sound effects"/);
 }
 assert.match(rendered.home, /Early Childhood Education/);
 assert.match(rendered.home, /id="projects"/);

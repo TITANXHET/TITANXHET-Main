@@ -196,7 +196,7 @@ const scenes = [
   {
     key: "build",
     label: "Build",
-    alt: "The blocks form a house with a orange doorway",
+    alt: "The blocks form a house with an orange doorway",
     line: "I build with blocks.",
     bold: "And with code.",
   },

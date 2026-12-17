@@ -2,9 +2,9 @@
 .playground,
 .project-card {
   min-width: 0;
-  border: 2px solid var(--text);
+  border: 1px solid #ffffff25;
   border-radius: 24px;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text);
   overflow: hidden;
   container-type: inline-size;
@@ -13,7 +13,7 @@
   width: 100%;
   max-width: 560px;
   justify-self: center;
-  box-shadow: 5px 6px 0 var(--text);
+  --bg: #0d1020;
 }
 .window-bar,
 .playground-controls,
@@ -66,18 +66,19 @@
   text-underline-offset: 3px;
 }
 .playground-canvas {
-  border-block: 2px solid;
-  background: radial-gradient(#304fdf42 1px, transparent 1.2px) 0 0 / 15px 15px
-    #d7e5ff;
+  border-block: 1px solid var(--line);
+  background: radial-gradient(#989af23d 1px, transparent 1.2px) 0 0 / 15px 15px
+    #080918;
   padding: 7cqi 9cqi;
   display: grid;
   align-items: center;
   min-height: max(255px, 63cqi + 52px);
 }
 .demo-card {
+  color: #191725;
   border: 2px solid;
   border-radius: 14px;
-  box-shadow: 4px 4px 0 var(--text);
+  box-shadow: 4px 4px 0 #927cff;
   padding: 4cqi 5cqi 6cqi;
   background: var(--demo-accent);
 }
@@ -88,7 +89,7 @@
 .playground .heart {
   display: grid;
   place-items: center;
-  background: var(--bg);
+  background: #fff;
   border-radius: 50%;
   border: 2px solid;
 }
@@ -118,8 +119,7 @@
   letter-spacing: -0.065em;
   line-height: 1.05;
 }
-.demo-card em,
-.preview-layout em {
+.demo-card em {
   font: italic 500 1em/1 var(--serif);
   font-family: var(--serif);
   font-style: italic;
@@ -168,6 +168,7 @@
   border-radius: 50%;
 }
 .swatches button span {
+  color: #191727;
   background: var(--swatch);
   border: 2px solid;
   border-radius: 50%;
@@ -177,15 +178,24 @@
   place-items: center;
 }
 .swatches button[aria-pressed="true"] span {
-  outline: 2px solid;
+  outline: 2px solid #e9e9ff;
   outline-offset: 2px;
 }
 
+.project-card {
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.project-card:hover {
+  border-color: #a5a8e368;
+  box-shadow: 0 22px 75px #17194055;
+}
 .project-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
-  gap: clamp(24px, 3vw, 44px);
+  gap: clamp(24px, 2.7vw, 44px);
 }
 .project-visual {
   position: relative;
@@ -193,7 +203,7 @@
   place-items: center;
   aspect-ratio: 1.6;
   padding: 6cqi;
-  border-bottom: 2px solid;
+  border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
 .project-visual:focus-visible {
@@ -208,26 +218,29 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--text);
+  background: var(--surface);
+  border: 1px solid #ffffff25;
 }
 .project-visual:is(:hover, :focus-visible) .visual-arrow {
   color: var(--bg);
   background: var(--text);
 }
 .portfolio-visual {
-  background: #ffc8ab;
+  background:
+    radial-gradient(ellipse at 30% 85%, #4330a8, transparent 70%),
+    url("/orbit/dust.svg") center / cover,
+    linear-gradient(135deg, #252055, #7467bd);
 }
 .portfolio-preview,
 .yeti-form-preview {
-  border: max(1px, 0.34cqi) solid;
+  border: 1px solid #ffffff45;
   border-radius: 2cqi;
-  box-shadow: 1cqi 1cqi 0 var(--text);
+  box-shadow: 0 3cqi 8cqi #0a062354;
 }
 .portfolio-preview {
   width: 76cqi;
-  background: var(--bg);
-  padding: 3cqi 4cqi;
+  background: #060712 url("/orbit/horizon.webp") center 30% / cover;
+  padding: 2cqi 4cqi 5cqi;
   transform: rotate(-4deg);
 }
 .preview-nav {
@@ -255,7 +268,7 @@
   font-weight: 750;
   padding: 1.2cqi 2.2cqi;
   background: var(--text);
-  color: white;
+  color: var(--bg);
 }
 .preview-layout {
   display: grid;
@@ -264,29 +277,38 @@
   padding: 4cqi 0;
 }
 .preview-layout small {
-  font: 700 3.3cqi var(--hand);
+  font: 500 1.6cqi var(--mono);
+  text-transform: uppercase;
 }
 .preview-layout strong {
   display: block;
-  font-size: 5.2cqi;
+  font: 650 5.8cqi/1.06 var(--display);
   line-height: 1.04;
   font-weight: 800;
   letter-spacing: -0.065em;
   margin: 1cqi 0 3cqi;
 }
 .preview-layout em {
-  font: italic 500 1em/1 var(--serif);
+  font: inherit;
   color: var(--accent);
 }
 .preview-layout div > span {
   background: var(--accent);
+  color: #110915;
 }
-.preview-layout svg {
+.preview-bot {
   width: 100%;
-  transform: rotate(8deg);
+  height: auto;
+}
+.preview-nav span:last-child {
+  background: transparent;
+  color: white;
+  border: 1px solid #ffffff55;
 }
 .yeti-visual {
-  background: #bce7d3;
+  background:
+    radial-gradient(ellipse at 50% 100%, #176483, transparent 70%),
+    linear-gradient(145deg, #213d68, #68a8c1);
 }
 .yeti-form-preview {
   background: #fff;
@@ -332,18 +354,17 @@
 }
 .project-category {
   color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 750;
+  font: 500 0.78rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
-.project-body h3,
-.experiment-row h3 {
+.project-body h3 {
   font-size: clamp(1.5rem, 6cqi, 2rem);
   letter-spacing: -0.05em;
   margin: 0.4em 0;
 }
 .project-description,
-.project-details p,
-.experiment-row p {
+.project-details p {
   color: var(--muted);
   font-size: 0.96rem;
   line-height: 1.65;
@@ -401,25 +422,6 @@
 .project-links svg {
   width: 18px;
 }
-.experiment-row {
-  margin-top: 38px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  background: #ffecb2;
-  border-radius: 22px;
-  padding: clamp(22px, 3vw, 38px);
-}
-.experiment-symbol {
-  font-size: 58px;
-}
-.experiment-row > div {
-  flex: 1;
-}
-.experiment-row h3 {
-  margin: 0 0 6px;
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
-}
 @container (max-width: 328px) {
   .project-links a {
     font-size: 0.83rem;
@@ -430,23 +432,20 @@
   }
 }
 @media (max-width: 760px) {
+  .project-card {
+    transition:
+      border-color 0.4s,
+      box-shadow 0.4s;
+  }
+  .project-card:hover {
+    border-color: #a5a8e368;
+    box-shadow: 0 22px 75px #17194055;
+  }
   .project-grid {
     grid-template-columns: 1fr;
   }
   .project-description {
     min-height: 0;
-  }
-  .experiment-row {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 12px 16px;
-    align-items: start;
-  }
-  .experiment-symbol {
-    font-size: 34px;
-  }
-  .experiment-row a {
-    grid-column: 2;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -455,7 +454,7 @@
     transition: transform 350ms ease;
   }
   .project-visual:is(:hover, :focus-visible) > div {
-    transform: rotate(0) scale(1.03);
+    transform: rotate(0) scale(1.05);
   }
   .project-card details[open] summary > span:last-child {
     transform: rotate(45deg);

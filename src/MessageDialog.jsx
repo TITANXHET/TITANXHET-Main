@@ -79,7 +79,7 @@ export default function MessageDialog({ dialogRef }) {
           app. Review and send it there.
         </p>
         <div className="draft-actions">
-          <button className="button" type="submit">
+          <button className="button button-primary" type="submit">
             Open email app <Arrow diagonal />
           </button>
           <button className="text-link" type="submit" value="copy">

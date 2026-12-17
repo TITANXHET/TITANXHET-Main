@@ -10,84 +10,27 @@ import {
 import MessageDialog from "./MessageDialog.jsx";
 import MagicCursor from "./MagicCursor.jsx";
 import { CuriosityArtwork, PaperScene } from "./PaperScene.jsx";
-import { Arrow, Spark, GithubIcon, ExternalLink } from "./Icons.jsx";
-import { Projects, Playground } from "./Projects.jsx";
+import { Arrow, GithubIcon, ExternalLink } from "./Icons.jsx";
+import { Projects } from "./Projects.jsx";
+import Header, { Brand } from "./Header.jsx";
+import Hero from "./Hero.jsx";
+import Lab from "./Lab.jsx";
 
 const { github, email } = profile;
 
-function Brand() {
-  return (
-    <a href="/" className="brand" aria-label="Het Patel, home">
-      <img src="/favicon.svg" width="42" height="42" alt="" />
-      <span className="brand-name">Het Patel</span>
-    </a>
-  );
-}
-
-function Header({ page, writeMessage }) {
-  const [inProjects, setInProjects] = useState(false);
-  useEffect(() => {
-    const projects = document.querySelector("#projects");
-    if (!projects || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInProjects(entry.isIntersecting),
-      { rootMargin: "-90px 0px -100px 0px" },
-    );
-    observer.observe(projects);
-    return () => observer.disconnect();
-  }, []);
-  const active = inProjects ? "projects" : page;
-  return (
-    <header className="site-header">
-      <div className="header-inner wrap">
-        <Brand />
-        <nav aria-label="Main navigation">
-          {[
-            ["home", "/", "Home"],
-            ["about", "/about", "About"],
-            ["projects", "/#projects", "Projects"],
-            ["contact", "/contact", "Contact"],
-          ].map(([key, path, label]) => (
-            <a
-              href={path}
-              key={key}
-              aria-current={
-                active === key ? (inProjects ? "location" : "page") : undefined
-              }
-            >
-              {label}
-              {active === key && (
-                <span className="nav-marker" aria-hidden="true" />
-              )}
-            </a>
-          ))}
-        </nav>
-        <a
-          className="header-contact"
-          href="/contact"
-          aria-haspopup="dialog"
-          onClick={writeMessage}
-        >
-          Let’s talk <Arrow diagonal />
-        </a>
-      </div>
-    </header>
-  );
-}
-
 function PageCTA({
-  title = "Let’s start a conversation.",
-  description = "Tell me about your classroom, a project, or an opportunity.",
+  title = "Let’s build something.",
+  description = "Have a classroom idea or a web project in mind? I’d love to hear it.",
 }) {
   return (
     <section className="page-cta wrap">
       <div>
-        <Spark />
+        <p className="eyebrow">Get in touch</p>
         <h2>{title}</h2>
         <p>{description}</p>
       </div>
       <a href="/contact" className="button button-primary">
-        <span>Get in touch</span> <Arrow />
+        <span>Contact me</span> <Arrow diagonal />
       </a>
     </section>
   );
@@ -96,177 +39,36 @@ function PageCTA({
 function HomePage() {
   return (
     <>
-      <section className="hero wrap" id="home" aria-labelledby="hero-heading">
-        <div className="hero-copy">
-          <p className="hero-intro">
-            Hey, I’m Het!
-            <svg
-              viewBox="0 0 35 32"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="4"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 15 7 3m6 17L26 7m-8 21 14-3" />
-            </svg>
-          </p>
-          <h1 id="hero-heading">
-            A caring heart.
+      <Hero />
+      <Projects />
+      <section
+        id="approach"
+        className="approach-section section wrap"
+        aria-labelledby="approach-heading"
+      >
+        <div className="approach-text">
+          <p className="eyebrow">02 / Early childhood education</p>
+          <h2 id="approach-heading">
+            Learning
             <br />
-            <span>
-              A curious{" "}
-              <em>
-                mind.
-                <svg
-                  viewBox="0 0 200 16"
-                  preserveAspectRatio="none"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M2 13C34 2 162-6 198 11Q203 16 190 14C132 7 58 9 7 16Q-1 16 2 13Z" />
-                </svg>
-              </em>
-            </span>
-          </h1>
-          <p className="hero-description">
-            I’m an Early Childhood Education student at Mohawk College with a
-            love for technology, creative coding, and learning through play.
+            <span className="accent">through play.</span>
+          </h2>
+          <p>
+            Three blocks can be a house. Add wheels and they’re a train. I like
+            to see what children imagine before I suggest what to build.
           </p>
-          <div className="hero-actions">
-            <a href="/about" className="button button-primary">
-              <span>Get to know me</span> <Arrow />
-            </a>
-            <a href="#projects" className="text-link">
-              View projects <Arrow diagonal />
-            </a>
-          </div>
-          <p className="hero-location">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              aria-hidden="true"
-            >
-              <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z" />
-              <circle cx="12" cy="10" r="2.6" />
-            </svg>
-            Hamilton, Ontario, Canada
+          <p>
+            At Mohawk College, I’m learning how to listen, make room for
+            different ways to participate and let children lead. Try the Build
+            and Play buttons to see the blocks change shape.
           </p>
+          <a href="/about" className="text-link">
+            My education &amp; experience <Arrow diagonal />
+          </a>
         </div>
         <CuriosityArtwork />
       </section>
-      <div className="values-band">
-        <svg
-          className="wave-border"
-          viewBox="0 0 1440 54"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            fill="currentColor"
-            d="M0 28C120 78 239-12 401 11S658 64 820 25 1075 56 1220 28 1390 4 1440 21V54H0Z"
-          />
-        </svg>
-        <section
-          className="section wrap approach-section"
-          id="approach"
-          aria-labelledby="approach-heading"
-        >
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">What matters to me</p>
-              <h2 id="approach-heading">
-                Small moments. <span className="muted">Big connections.</span>
-              </h2>
-            </div>
-          </div>
-          <div className="values-grid">
-            {[
-              [
-                "01",
-                "Care that listens.",
-                "I value patience, warmth, and taking time to understand each child. Strong relationships start with feeling heard.",
-                "heart",
-              ],
-              [
-                "02",
-                "Room to explore.",
-                "I’m learning to create engaging, inclusive environments that support children’s social, emotional, and cognitive development.",
-                "spark",
-              ],
-              [
-                "03",
-                "Learning together.",
-                "Communication, teamwork, and encouragement matter to me. I enjoy helping others build confidence while continuing to learn myself.",
-                "growth",
-              ],
-            ].map(([number, title, text, icon]) => (
-              <article className={`value-card value-${icon}`} key={number}>
-                <div className="value-card-top">
-                  <span className="eyebrow">{number}</span>
-                  <span className="value-symbol" aria-hidden="true">
-                    {icon === "heart" ? (
-                      <svg viewBox="0 0 40 40" width="38" fill="currentColor">
-                        <path d="M20 35C-15 13 10-5 20 10 30-5 55 13 20 35Z" />
-                      </svg>
-                    ) : icon === "growth" ? (
-                      <svg viewBox="0 0 40 40" width="38" fill="currentColor">
-                        <path d="M19 37v-9Q3 28 3 12q15 0 16 13Q19 4 37 4q0 17-15 17v16Z" />
-                      </svg>
-                    ) : (
-                      <Spark />
-                    )}
-                  </span>
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-          <a href="/about" className="text-link section-link">
-            My education & experience <Arrow />
-          </a>
-        </section>
-      </div>
-      <section
-        className="technology-section section"
-        aria-labelledby="technology-heading"
-      >
-        <div className="wrap technology-grid">
-          <div className="technology-copy">
-            <p className="eyebrow">The technology side</p>
-            <h2 id="technology-heading">
-              Care meets
-              <br />
-              <span className="accent">curiosity.</span>
-            </h2>
-            <p>
-              My background in Information Technology is still part of who I am.
-              I enjoy web development, playful interfaces, and exploring what
-              automation and AI can do.
-            </p>
-            <p>
-              Building little things helps me practise creativity and
-              problem-solving. This interactive card is one of those
-              experiments.
-            </p>
-            <a className="text-link" href="#projects">
-              Explore my tech projects <Arrow diagonal />
-            </a>
-            <div className="interest-tags">
-              <span>Web development</span>
-              <span>AI & automation</span>
-              <span>Creative technology</span>
-            </div>
-          </div>
-          <Playground />
-        </div>
-      </section>
-      <Projects />
+      <Lab />
       <PageCTA />
     </>
   );
@@ -277,11 +79,11 @@ function AboutPage() {
     <>
       <section className="page-intro about-intro wrap">
         <div>
-          <p className="eyebrow">A LITTLE ABOUT ME</p>
+          <p className="eyebrow">About Het Patel</p>
           <h1 id="about-heading">
-            Grounded in care.
+            From code
             <br />
-            <span>Driven by curiosity.</span>
+            <span>to classrooms.</span>
           </h1>
           <p className="page-lead">
             I’m Het, an Early Childhood Education student with a background in
@@ -315,9 +117,9 @@ function AboutPage() {
         <div>
           <p className="eyebrow">01 / MY STORY</p>
           <h2 id="story-heading">
-            People first.
+            My path
             <br />
-            <span className="muted">Learning, always.</span>
+            <span className="muted">to teaching.</span>
           </h2>
         </div>
         <div className="story-copy">
@@ -352,7 +154,7 @@ function AboutPage() {
         <div className="wrap resume-grid">
           <div className="resume-label">
             <p className="eyebrow">02 / EDUCATION</p>
-            <h2 id="education-heading">The foundations.</h2>
+            <h2 id="education-heading">Education.</h2>
           </div>
           <div className="timeline">
             {education.map((item) => (
@@ -374,11 +176,7 @@ function AboutPage() {
       >
         <div className="resume-label">
           <p className="eyebrow">03 / EXPERIENCE</p>
-          <h2 id="experience-heading">
-            Learning
-            <br />
-            through doing.
-          </h2>
+          <h2 id="experience-heading">Work history.</h2>
         </div>
         <div className="timeline">
           {experience.map((item) => (
@@ -449,15 +247,15 @@ function ContactPage({ writeMessage }) {
   return (
     <section className="contact-page wrap" aria-labelledby="contact-heading">
       <div className="contact-page-copy">
-        <p className="eyebrow">SAY HELLO</p>
+        <p className="eyebrow">Contact</p>
         <h1 id="contact-heading">
-          Good things start
+          Let’s say
           <br />
-          with a <span>hello.</span>
+          <span>hello.</span>
         </h1>
         <p className="page-lead">
-          An opportunity in education, a creative idea, or a conversation about
-          technology. I’d love to hear from you.
+          Have an education opportunity or a website in mind? Tell me a little
+          about it. I’d love to hear from you.
         </p>
         <a
           href={`mailto:${email}?subject=Hello%20Het`}
@@ -504,7 +302,7 @@ function ContactPage({ writeMessage }) {
             </p>
           </div>
           <div className="contact-method">
-            <span className="eyebrow">THE TECHNOLOGY SIDE</span>
+            <span className="eyebrow">CODE & PROJECTS</span>
             <ExternalLink href={github} className="text-link">
               <GithubIcon /> Explore my GitHub <Arrow diagonal />
             </ExternalLink>
@@ -525,7 +323,7 @@ function ContactPage({ writeMessage }) {
 function NotFoundPage() {
   return (
     <section className="page-intro wrap not-found">
-      <p className="eyebrow">404 / A LITTLE DETOUR</p>
+      <p className="eyebrow">404 / Lost in space</p>
       <h1>
         Let’s find
         <br />
@@ -547,10 +345,10 @@ function useButtonMotion() {
     const motion = window.matchMedia(
       "(prefers-reduced-motion: no-preference) and (pointer:fine)",
     );
-    const links = document.querySelectorAll(".button, .header-contact");
     function follow(event) {
       if (!motion.matches || event.pointerType !== "mouse") return;
-      const link = event.currentTarget;
+      const link = event.target.closest?.(".button, .header-contact");
+      if (!link) return;
       const bounds = link.getBoundingClientRect();
       link.style.setProperty(
         "--pull-x",
@@ -562,18 +360,22 @@ function useButtonMotion() {
       );
     }
     function reset(event) {
-      event.currentTarget.style.removeProperty("--pull-x");
-      event.currentTarget.style.removeProperty("--pull-y");
+      const link = event.target.closest?.(".button, .header-contact");
+      if (
+        !link ||
+        (event.relatedTarget instanceof Node &&
+          link.contains(event.relatedTarget))
+      )
+        return;
+      link.style.removeProperty("--pull-x");
+      link.style.removeProperty("--pull-y");
     }
-    links.forEach((link) => {
-      link.addEventListener("pointermove", follow);
-      link.addEventListener("pointerleave", reset);
-    });
-    return () =>
-      links.forEach((link) => {
-        link.removeEventListener("pointermove", follow);
-        link.removeEventListener("pointerleave", reset);
-      });
+    document.addEventListener("pointermove", follow, { passive: true });
+    document.addEventListener("pointerout", reset);
+    return () => {
+      document.removeEventListener("pointermove", follow);
+      document.removeEventListener("pointerout", reset);
+    };
   }, []);
 }
 
@@ -606,7 +408,7 @@ function App({ page = "home" }) {
       { rootMargin: "-80px 0px 0px" },
     );
     for (const section of document.querySelectorAll(
-      "main > section:first-child, .page-cta",
+      "main > section:first-child, .page-cta, .paper-card",
     )) {
       observer.observe(section);
     }
@@ -645,6 +447,7 @@ function App({ page = "home" }) {
         <nav className="footer-links" aria-label="Footer navigation">
           <a href="/about">About</a>
           <a href="/#projects">Projects</a>
+          <a href="/#playground">Playground</a>
           <a href="/contact">Contact</a>
           <a href="#main">Back to top ↑</a>
         </nav>

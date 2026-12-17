@@ -2,9 +2,9 @@
 
 [Visit the portfolio](https://titanxhet.vercel.app/)
 
-An ECE portfolio with a technology side: résumé-based education and experience, real web projects, an interactive playground, and a desktop sparkle cursor.
+A space-themed portfolio for Het Patel, an Early Childhood Education student who builds interactive websites.
 
-- `/` introduces Het's ECE focus, approach, and technology interests.
+- `/` introduces Het, Pip the robot, web projects, a learning-through-play illustration and two interactive experiments.
 - `/about` contains education, work experience, skills, and training.
 - `/contact` offers email, a local draft composer, address copying, and GitHub contact.
 
@@ -30,9 +30,13 @@ The build fails on a React render error. Checks validate every page's content, p
 
 ## Content and interactions
 
-`src/content.js` stores contact details, page metadata, education, experience, skills, and training. Page components live in `src/App.jsx`. Project previews and playground controls are in `src/Projects.jsx`. Global layout and type styles live in `src/index.css`. The supplied résumé informs the professional content. The original PDF, residential address, personal phone number, and referee contact information are not published.
+`src/content.js` stores contact details, page metadata, education, experience, skills, and training. Page components live in `src/App.jsx`. Project previews and card controls are in `src/Projects.jsx`. The star map is in `src/Lab.jsx`. Global layout and type styles live in `src/index.css`. The supplied résumé informs the professional content. The original PDF, residential address, personal phone number, and referee contact information are not published.
 
-The Home illustration switches between Grow, Build, and Play with buttons or a horizontal swipe. The walking character is in `src/Sun.jsx` and `src/SunWalk.jsx`. `src/PaperScene.jsx` defines the paper pieces and their positions, with styles in `src/paper.css`. Each piece keeps a unique name so the browser can move it between Home, About, and Contact. `index.html` opts into same-origin view transitions and `src/motion.css` sets their timing. Regular links handle navigation and history. With reduced motion enabled, the controls switch scenes immediately and pages load without animation.
+`src/Hero.jsx` presents three scenes. The arrows, position indicators, left/right keys on the controls and horizontal swipes on Pip change scenes. Tapping Pip gets a short reply. The pause button stops the ambient animation. System reduced motion turns off all motion by default. The clock follows the America/Toronto time zone.
+
+`src/Header.jsx` contains the mobile navigation and optional Web Audio effects. They start muted on each page. The constellation canvas is activated near the viewport. Its drawing and PNG export are local to the page. Arrow keys move the marker, Space adds a star, and Backspace undoes one. The two experiments keep their state while switching between them.
+
+The education illustration switches between Grow, Build, and Play with buttons or a horizontal swipe. The walking character is in `src/Sun.jsx` and `src/SunWalk.jsx`. `src/PaperScene.jsx` defines the paper pieces and their positions, with styles in `src/paper.css`. Each piece keeps a unique name so the browser can move it between Home, About, and Contact. `index.html` opts into same-origin view transitions and `src/motion.css` sets their timing. Regular links handle navigation and history. With reduced motion enabled, the controls switch scenes immediately and pages load without animation.
 
 `src/MagicCursor.jsx` adds a decorative glow and fading star trail only for desktop viewports with a fine pointer. It respects reduced-motion preferences, preserves the system cursor, never captures clicks, and stops drawing when idle. A footer toggle saves the visitor's preference locally. Touch/mobile layouts have no cursor effect.
 
@@ -42,10 +46,10 @@ The Yeti illustration comes from the existing [Yeti login interface repository](
 
 ## Assets and delivery
 
-Manrope, Fraunces and Caveat are served locally. The font licenses are in `public/font-licenses.txt`. The small Caveat file covers only the greeting and illustration prompt. When editing that lettering, regenerate the subset with FontTools and Brotli from the Latin 700 WOFF2 in `@fontsource/caveat@5.3.1`.
+Sora, Manrope, Fraunces and Caveat are served locally. The font licenses are in `public/font-licenses.txt`. The small Caveat file supplies the hand-lettered illustration prompt. When editing that lettering, regenerate the subset with FontTools and Brotli from the Latin 700 WOFF2 in `@fontsource/caveat@5.3.1`.
 
 ```sh
 pyftsubset caveat-latin-700-normal.woff2 --text='Hey, I’m Het! Try me!' --flavor=woff2 --output-file=src/caveat-greeting.woff2
 ```
 
-The 1200 × 630 social card is `public/social-preview-ece.png`. The prerender step creates metadata and JSON-LD for indexable pages. Vercel serves the security headers defined in `vercel.json` and caches fingerprinted files under `/assets/` for a year. Keep the dependency audit enabled in CI and review proposed upgrades before changing toolchain versions.
+The custom robot poses and the horizon in `public/orbit/` are AI-generated artwork exported to WebP. Each pose has a 600px and 1000px version. The 1200 × 630 social card is `public/social-preview-ece.png`. The prerender step creates metadata and JSON-LD for indexable pages. Vercel serves the security headers defined in `vercel.json` and caches fingerprinted files under `/assets/` for a year. Keep the dependency audit enabled in CI and review proposed upgrades before changing toolchain versions.
