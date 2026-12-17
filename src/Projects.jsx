@@ -132,7 +132,7 @@ function PortfolioPreview() {
         <img
           className="preview-bot"
           loading="lazy"
-          src="/orbit/hello-sm.webp"
+          src="/orbit/knot.webp"
           alt=""
           width="600"
           height="600"
@@ -271,7 +271,7 @@ export function Projects() {
           title="Personal portfolio"
           category="Web development"
           year="2026"
-          description="A space-themed portfolio with an interactive robot, animated illustrations and a sky you can draw on."
+          description="A space-themed portfolio with interactive 3D curves, animated illustrations and a sky you can draw on."
           tags={["React", "CSS", "Vite"]}
           details={[
             ["The goal", "Help visitors explore my work and get in touch."],

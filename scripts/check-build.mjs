@@ -76,7 +76,7 @@ for (const [page, html] of Object.entries(rendered)) {
   for (const id of ["topic", "message"]) {
     assert.ok(html.includes(`for="${id}"`) && html.includes(`id="${id}"`));
   }
-  assert.match(html, /social-preview-ece\.png/);
+  assert.match(html, /social-orbit\.png/);
   for (const [, asset] of html.matchAll(
     /(?:src|href)="(\/(?:assets\/[^"#?]+|[^"#?]+\.(?:svg|png|webp)))"/g,
   ))
@@ -109,20 +109,17 @@ for (const label of ["Grow", "Build", "Play"]) {
     `Missing ${label} control`,
   );
 }
-// Portraits that are swapped in after interaction aren't in the first HTML.
-for (const pose of ["hello", "code", "read"]) {
-  for (const suffix of ["", "-sm"]) {
-    const file = await readFile(`dist/orbit/${pose}${suffix}.webp`);
-    assert.equal(file.toString("ascii", 8, 12), "WEBP");
-  }
-}
-for (const file of ["dust.svg", "horizon.webp"]) {
+for (const file of ["dust.svg", "horizon.webp", "knot.webp"]) {
   assert.ok((await stat(`dist/orbit/${file}`)).size > 0);
 }
-assert.match(
-  rendered.home,
-  /srcSet="\/orbit\/hello-sm\.webp 600w, \/orbit\/hello\.webp 1000w"/i,
-);
+assert.match(rendered.home, /aria-label="Change sculpture/);
+assert.match(rendered.home, /<canvas width="720" height="720"/);
+for (const html of Object.values(rendered)) {
+  assert.doesNotMatch(
+    html,
+    /Pip the robot|orbit\/(hello|code|read)(-sm)?\.webp/,
+  );
+}
 assert.match(rendered.home, /aria-label="Previous scene"/);
 assert.match(rendered.home, /aria-label="Next scene"/);
 assert.match(rendered.home, /aria-label="Pause animations"/);
@@ -156,7 +153,7 @@ for (const page of ["home", "about", "contact"])
   assert.ok(
     sitemap.includes(`https://titanxhet.vercel.app${pages[page].path}</loc>`),
   );
-const card = await readFile("dist/social-preview-ece.png");
+const card = await readFile("dist/social-orbit.png");
 assert.equal(card.readUInt32BE(16), 1200, "Social card width");
 assert.equal(card.readUInt32BE(20), 630, "Social card height");
 const assets = await readdir("dist/assets");

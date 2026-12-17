@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Arrow } from "./Icons.jsx";
+import { renderForm, sculpture } from "./ribbons.js";
 import "./hero.css";
 
 const chapters = [
@@ -18,11 +19,6 @@ const chapters = [
       ["View projects", "#projects"],
       ["About me", "/about"],
     ],
-    greetings: [
-      "Hello, Earthling!",
-      "I’m Pip. Nice to meet you!",
-      "Try the arrows below.",
-    ],
   },
   {
     title: "I build",
@@ -39,11 +35,6 @@ const chapters = [
       ["Playground", "#playground"],
       ["Projects", "#projects"],
     ],
-    greetings: [
-      "Hello, world!",
-      "I speak JavaScript.",
-      "Go draw a constellation!",
-    ],
   },
   {
     title: "I learn",
@@ -59,11 +50,6 @@ const chapters = [
     actions: [
       ["My approach", "#approach"],
       ["My story", "/about"],
-    ],
-    greetings: [
-      "Story time!",
-      "What should we build?",
-      "Can a flower drive a train?",
     ],
   },
 ];
@@ -151,21 +137,95 @@ function Orbit() {
   );
 }
 
-function Companion({ chapter, onSwipe }) {
-  const [reply, setReply] = useState(0);
-  const [visible, setVisible] = useState(false);
-  const timer = useRef(0);
+function KineticArt({ initial, paused, onSwipe }) {
+  const [mode, setMode] = useState(initial);
+  const canvas = useRef(null);
   const swipe = useRef(null);
   const moved = useRef(false);
+  const phase = useRef(0);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
-  function greet(event) {
-    if (moved.current && event.detail !== 0) return;
-    setReply((n) => n + 1);
-    setVisible(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setVisible(false), 2900);
-  }
+  useEffect(() => {
+    const node = canvas.current;
+    const ctx = node.getContext("2d");
+    if (!ctx) return;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const lines = sculpture(mode);
+    const hero = node.closest(".hero");
+    let frame,
+      last = 0,
+      visible = true;
+    let x = 0,
+      y = 0,
+      targetX = 0,
+      targetY = 0;
+    function draw() {
+      const p = phase.current;
+      renderForm(
+        ctx,
+        lines,
+        0.15 + 0.24 * Math.sin(p) + x,
+        0.43 + 0.19 * Math.sin(p * 1.4) + y,
+        -0.36 + 0.28 * Math.sin(p * 0.74),
+        mode,
+      );
+    }
+    function tick(time) {
+      frame = requestAnimationFrame(tick);
+      if (time - last < 39) return;
+      phase.current += Math.min(time - last, 80) * 0.00043;
+      last = time;
+      x += (targetX - x) * 0.15;
+      y += (targetY - y) * 0.15;
+      draw();
+    }
+    function reset() {
+      cancelAnimationFrame(frame);
+      if (!motion.matches) {
+        phase.current = 0;
+        x = y = 0;
+      }
+      draw();
+      if (!paused && motion.matches && visible && !document.hidden)
+        frame = requestAnimationFrame(tick);
+    }
+    function aim(e) {
+      if (e.pointerType !== "mouse" || paused || !motion.matches) return;
+      const rect = node.getBoundingClientRect();
+      targetX = Math.max(
+        -0.38,
+        Math.min(0.38, (e.clientX - rect.left) / rect.width - 0.5),
+      );
+      targetY = Math.max(
+        -0.26,
+        Math.min(0.26, (e.clientY - rect.top) / rect.height - 0.5),
+      );
+    }
+    function centre() {
+      targetX = targetY = 0;
+    }
+    const observer =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            reset();
+          })
+        : null;
+    observer?.observe(node);
+    hero.addEventListener("pointermove", aim, { passive: true });
+    hero.addEventListener("pointerleave", centre);
+    document.addEventListener("visibilitychange", reset);
+    motion.addEventListener("change", reset);
+    reset();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", reset);
+      motion.removeEventListener("change", reset);
+      hero.removeEventListener("pointermove", aim);
+      hero.removeEventListener("pointerleave", centre);
+    };
+  }, [mode, paused]);
+
   function start(event) {
     moved.current = false;
     if (event.isPrimary && event.pointerType === "touch")
@@ -186,8 +246,14 @@ function Companion({ chapter, onSwipe }) {
       <button
         type="button"
         className="companion"
-        aria-label="Say hello to Pip the robot"
-        onClick={greet}
+        aria-label={
+          "Change sculpture. Current shape is " +
+          ["knot", "loop", "flower"][mode]
+        }
+        title="Change shape"
+        onClick={(e) => {
+          if (!moved.current || e.detail === 0) setMode((n) => (n + 1) % 3);
+        }}
         onPointerDown={start}
         onPointerUp={end}
         onPointerCancel={() => {
@@ -195,26 +261,9 @@ function Companion({ chapter, onSwipe }) {
         }}
       >
         <span className="floating">
-          <span className={reply ? "wiggle" : ""} key={reply}>
-            <img
-              src={`/orbit/${chapter.art}.webp`}
-              srcSet={`/orbit/${chapter.art}-sm.webp 600w, /orbit/${chapter.art}.webp 1000w`}
-              sizes="(max-width: 760px) 74vw, (max-width: 1400px) 39vw, 550px"
-              width="1000"
-              height="1000"
-              alt=""
-              draggable="false"
-            />
-          </span>
+          <canvas ref={canvas} width="720" height="720" aria-hidden="true" />
         </span>
       </button>
-      <span className="greeting" role="status">
-        {visible && (
-          <span key={reply}>
-            {chapter.greetings[(reply - 1) % chapter.greetings.length]}
-          </span>
-        )}
-      </span>
     </div>
   );
 }
@@ -289,7 +338,12 @@ export default function Hero() {
           </div>
           <div className="hero-art">
             <Orbit />
-            <Companion key={chapter.art} chapter={chapter} onSwipe={step} />
+            <KineticArt
+              key={chapter.art}
+              initial={index}
+              paused={paused}
+              onSwipe={step}
+            />
           </div>
         </div>
         <div className="hero-bottom">
